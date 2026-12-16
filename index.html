@@ -778,28 +778,26 @@ function matchItem(cat, text){
 function parsePrice(raw){
   if(!raw) return null;
   var t = String(raw).replace(/\s/g,'');
-  var m = t.match(/([\d,\.]+)\s*억\s*([\d,\.]+)?\s*만?/);
-  var n = null;
-  if(/억/.test(t)){
-    var em = t.match(/([\d,\.]+)억(?:([\d,\.]+)만?)?/);
-    if(em){
-      var eok = parseFloat(em[1].replace(/,/g,'')) || 0;
-      var manv = em[2] ? (parseFloat(em[2].replace(/,/g,'')) || 0) : 0;
-      n = (eok * 100000000) + (manv * 10000);
-      return n;
-    }
+  if(/^[\d,]+$/.test(t)){
+    var only = parseInt(t.replace(/,/g,''), 10);
+    return isNaN(only) ? null : only;
   }
-  var mm = t.match(/([\d,\.]+)\s*만원?/);
-  if(mm){
-    var v = parseFloat(mm[1].replace(/,/g,''));
-    if(!isNaN(v)) return Math.round(v * 10000);
+  var eok = t.match(/(\d[\d,]*(?:\.\d+)?)\s*억(?:\s*(\d[\d,]*(?:\.\d+)?)\s*만?)?/);
+  if(eok){
+    var e = parseFloat(eok[1].replace(/,/g,'')) || 0;
+    var mm0 = eok[2] ? (parseFloat(eok[2].replace(/,/g,'')) || 0) : 0;
+    return Math.round(e * 100000000 + mm0 * 10000);
   }
-  var mm2 = t.match(/\d[\d,]{2,}\s*원?/);
-  if(mm2){
-    var v2 = parseFloat(mm2[0].replace(/[^\d]/g,''));
-    if(!isNaN(v2) && v2 >= 1000) return v2;
+  var man = t.match(/(\d[\d,]*(?:\.\d+)?)\s*만/);
+  if(man){
+    var mv = parseFloat(man[1].replace(/,/g,''));
+    if(!isNaN(mv)) return Math.round(mv * 10000);
   }
-  if(m){ /* noop */ }
+  var won = t.match(/(\d[\d,]{2,})\s*원/);
+  if(won){
+    var wv = parseFloat(won[1].replace(/,/g,''));
+    if(!isNaN(wv) && wv >= 1000) return wv;
+  }
   return null;
 }
 
@@ -906,9 +904,9 @@ function analyze(cat, raw, priceRaw){
 
   var level;
   if(score >= 55 || dangerCount >= 3) level = 'red';
-  else if(score >= 25 || dangerCount >= 1 || warnCount >= 2 || (priceSig && priceSig.level === 'danger')) level = 'yellow';
+  else if(score >= 25 || dangerCount >= 1 || warnCount >= 2) level = 'yellow';
   else level = 'green';
-  if(priceSig && priceSig.level === 'danger' && dangerCount >= 1) level = 'red';
+  if(priceSig && priceSig.level === 'danger') level = 'red';
 
   /* 3줄 */
   var lines = [];
@@ -1088,7 +1086,7 @@ function runAnalysis(scroll){
   }
   state.result = analyze(state.cat, text, elPrice.value);
   if(state.result.priceFromText && !elPrice.value){
-    elPrice.value = String(state.result.price);
+    elPrice.value = Number(state.result.price).toLocaleString('ko-KR');
     toast('판매글에서 ' + man(state.result.price) + '을 읽었어요.');
   }
   renderResult(state.result);
