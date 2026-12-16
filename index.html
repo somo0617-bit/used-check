@@ -493,12 +493,12 @@ var RULES = [
     why:'텔레그램은 번호·아이디만으로 대화가 되고 수사 협조가 어려워, 선입금 사기가 가장 많이 옮겨간 채널입니다.',
     tip:'텔레그램 링크·아이디가 나오면 거래를 중단하고 플랫폼에 신고하세요.' },
   { id:'outside_link', sev:'danger', w:12, label:'외부 링크로 유도',
-    keys:['bit.ly','링크','바로가기','주소클릭','클릭하면','아래링크'],
+    keys:['bit.ly','링크보내','링크드릴','링크클릭','링크로결제','주소클릭','바로가기','아래링크','클릭하면결제'],
     rx:[/https?:\/\//],
     why:'판매글에 외부 주소를 붙이는 것은 플랫폼 안전결제를 우회해 돈만 받아 가려는 전형적인 수법입니다.',
     tip:'상대가 준 링크는 절대 열지 말고, 결제는 반드시 거래 앱의 안전결제로만 하세요.' },
   { id:'fake_safepay', sev:'danger', w:20, label:'가짜 안전결제(피싱) 의심',
-    keys:['안전결제','세이프페이','네이버페이링크','안전거래링크','가상계좌','에스크로'],
+    keys:['안전결제링크','안전결제보내','안전결제해드','안전결제창','세이프페이','네이버페이링크','안전거래링크','가상계좌','에스크로'],
     why:'"안전결제 링크를 보내줄게"는 가장 흔한 피싱 문구입니다. 진짜 안전결제는 상대가 링크로 보내주지 않고 거래 앱 안에서만 작동합니다.',
     tip:'링크로 받은 결제창에는 절대 카드·계좌번호를 입력하지 마세요. 앱 안의 결제 버튼만 사용하세요.' },
   { id:'deposit', sev:'danger', w:18, label:'선입금 먼저 요구',
@@ -514,7 +514,7 @@ var RULES = [
     why:'반값택배는 발송인 신원 확인이 느슨해 사기꾼이 가장 선호하는 방식입니다. "반값택배로 보내줄게"는 대표적 사기 문구입니다.',
     tip:'반값택배만 고집하면 거래를 피하고, 꼭 받아야 한다면 플랫폼 안전결제로 결제하세요.' },
   { id:'no_direct', sev:'danger', w:14, label:'직거래 회피',
-    keys:['직거래안','직거래불가','직거래어려','직거래사양','비대면','택배만','택배거래만'],
+    keys:['직거래안','직거래불가','직거래어려','직거래는어렵','직거래어렵','직거래못','직거래사양','직거래힘들','비대면','택배만','택배거래만'],
     why:'직거래를 피하는 이유는 대부분 실물이 없거나 신원을 감추기 위해서입니다.',
     tip:'직거래가 안 된다면 그 물건은 사지 않는 쪽이 안전합니다.' },
   { id:'excuse', sev:'danger', w:10, label:'군인·출장·해외 핑계',
@@ -530,7 +530,7 @@ var RULES = [
     why:'정품 가품 논란에서 가장 자주 쓰이는 회피 문구입니다. 구매 이력이 없다는 뜻이라 정품 확인이 불가능합니다.',
     tip:'감정서·보증카드가 없으면 가품으로 보고 가격을 판단하세요.' },
   { id:'urgent', sev:'warn', w:7, label:'급매·급처로 판단 재촉',
-    keys:['급매','급처','오늘만','시간없','빨리','먼저주는','선착순'],
+    keys:['급매','급처','급하게','오늘만','시간없','빨리','먼저주는','선착순'],
     why:'생각할 시간을 주지 않고 결제를 재촉하는 것은 판단을 흐리게 만드는 사기 수법입니다.',
     tip:'재촉이 심할수록 하루 미루세요. 좋은 물건은 하루 안에 사라지지 않습니다.' },
   { id:'bulk', sev:'warn', w:8, label:'다량 재고·업자 냄새',
@@ -558,7 +558,7 @@ var RULES = [
     why:'남의 사진을 쓰는 판매자는 실물을 갖고 있지 않을 가능성이 높습니다.',
     tip:'오늘 날짜와 판매글 메모를 함께 찍은 실물 사진을 요구하세요.' },
   { id:'id_pw', sev:'danger', w:20, label:'아이디·비밀번호·인증번호 요구',
-    keys:['비밀번호','비번','아이디알려','인증번호','인증코드','OTP'],
+    keys:['비밀번호알려','비밀번호보내','비밀번호를알','아이디와비밀번호','인증번호','인증코드','otp'],
     why:'인증번호를 알려주면 계좌·계정이 그대로 넘어갑니다. 어떤 거래에서도 요구할 이유가 없습니다.',
     tip:'인증번호·비밀번호는 절대 알려주지 말고, 요구 자체를 신고하세요.' },
   { id:'remote', sev:'danger', w:20, label:'원격제어 프로그램 요구',
@@ -1004,9 +1004,11 @@ function renderResult(res){
 
 function renderDetail(res){
   var html = '';
+  var ORD = ['①','②','③','④','⑤','⑥','⑦','⑧'], oi = 0;
+  function ord(){ var s = ORD[oi] || ((oi + 1) + '.'); oi++; return s; }
 
   /* 1. 상세 사기 근거 */
-  html += '<div><div class="sec-title"><span>① 상세 사기 근거</span><span style="font-weight:700;color:#94A3B8;font-size:11.5px">입력 문장에서 잡힌 지점</span></div>';
+  html += '<div><div class="sec-title"><span>' + ord() + ' 상세 사기 근거</span><span style="font-weight:700;color:#94A3B8;font-size:11.5px">입력 문장에서 잡힌 지점</span></div>';
   if(res.found.length){
     var sorted = res.found.slice(0).sort(function(a,b){ return (a.rule.sev === 'danger' ? 0 : 1) - (b.rule.sev === 'danger' ? 0 : 1); });
     sorted.forEach(function(f){
@@ -1023,7 +1025,7 @@ function renderDetail(res){
   html += '</div>';
 
   /* 2. 적정 시세 근거 */
-  html += '<div><div class="sec-title"><span>② 적정 시세 계산</span></div>';
+  html += '<div><div class="sec-title"><span>' + ord() + ' 적정 시세 계산</span></div>';
   if(res.priceSig){
     var p = res.priceSig;
     html += '<div class="finding">';
@@ -1041,14 +1043,14 @@ function renderDetail(res){
   html += '</div>';
 
   /* 3. 정품·상태 체크 포인트 */
-  html += '<div><div class="sec-title"><span>③ ' + CATS[res.cat].label + ' 정품·상태 체크 포인트</span></div><ul class="check-list">';
+  html += '<div><div class="sec-title"><span>' + ord() + ' ' + CATS[res.cat].label + ' 정품·상태 체크 포인트</span></div><ul class="check-list">';
   CHECKPOINTS[res.cat].forEach(function(c){
     html += '<li><span>✓</span><span>' + esc(c) + '</span></li>';
   });
   html += '</ul></div>';
 
   /* 4. 판매자 질문 3개 */
-  html += '<div><div class="sec-title"><span>④ 판매자에게 보낼 확인 질문 3개</span><button class="btn outline small copy-btn" type="button" data-copy="all">3개 한 번에 복사</button></div>';
+  html += '<div><div class="sec-title"><span>' + ord() + ' 판매자에게 보낼 확인 질문 3개</span><button class="btn outline small copy-btn" type="button" data-copy="all">3개 한 번에 복사</button></div>';
   res.questions.forEach(function(q, i){
     html += '<div class="q-item"><div class="q-num">' + (i + 1) + '</div><p>' + esc(q) + '</p><button class="copy-btn" type="button" data-copy="' + i + '">복사</button></div>';
   });
@@ -1057,7 +1059,7 @@ function renderDetail(res){
 
   /* 5. 통과 신호 */
   if(res.goods.length){
-    html += '<div><div class="sec-title"><span>⑤ 확인된 긍정 신호</span></div><div class="pass-list">';
+    html += '<div><div class="sec-title"><span>' + ord() + ' 확인된 긍정 신호</span></div><div class="pass-list">';
     res.goods.forEach(function(g){
       html += '<div class="pass-item"><span>🟢</span><span>' + esc(g.label) + '</span></div>';
     });
@@ -1065,7 +1067,7 @@ function renderDetail(res){
   }
 
   /* 6. 공식 조회 */
-  html += '<div><div class="sec-title"><span>⑥ 결제 전 공식 조회</span></div><div class="link-list">';
+  html += '<div><div class="sec-title"><span>' + ord() + ' 결제 전 공식 조회</span></div><div class="link-list">';
   html += '<a class="link-item" href="https://www.thecheat.co.kr" target="_blank" rel="noopener noreferrer"><span>🕵️</span> 더치트 사기 이력</a>';
   html += '<a class="link-item" href="https://ecrm.police.go.kr" target="_blank" rel="noopener noreferrer"><span>🚓</span> 경찰청 신고</a>';
   html += '<a class="link-item" href="https://accounts.kfb.or.kr" target="_blank" rel="noopener noreferrer"><span>🏦</span> 계좌 조회</a>';
@@ -1157,7 +1159,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.sample-btn'), function(
     var which = btn.getAttribute('data-sample');
     setCat(which === '1' ? 'device' : 'luxury');
     elText.value = which === '1' ? SAMPLE1 : SAMPLE2;
-    elPrice.value = which === '1' ? '550000' : '3500000';
+    elPrice.value = which === '1' ? '550,000' : '3,500,000';
     elOcrBox.hidden = true;
     runAnalysis(true);
   });
