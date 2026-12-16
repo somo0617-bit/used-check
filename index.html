@@ -478,9 +478,15 @@ var DB_RAW = [
   ['watch','라이카 Q3',7300000,8800000,['라이카Q3','leicaq3']]
 ];
 var DB = DB_RAW.map(function(r){
-  return { cat:r[0], name:r[1], min:r[2], max:r[3], keys:r[4].map(compact) };
+  return { cat:r[0], name:r[1], min:r[2], max:r[3], keys:r[4].map(compact).map(ocrCanon) };
 });
-function compact(s){ return String(s == null ? '' : s).replace(/[^0-9a-z가-힣]/gi, ''); }
+function compact(s){ return String(s == null ? '' : s).replace(/[^0-9a-z가-힣]/gi, '').toLowerCase(); }
+/* OCR이 자주 틀리는 숫자↔문자를 한 가지 표기로 당겨 비교한다 (S24→524, 512GB→51268) */
+function ocrCanon(s){
+  return String(s).replace(/[502861]/g, function(c){
+    return ({ '5':'s', '0':'o', '2':'z', '8':'b', '6':'g', '1':'l' })[c];
+  });
+}
 
 /* ---------- 사기 패턴 규칙 ---------- */
 var RULES = [
@@ -756,7 +762,7 @@ function bbox(clamp){ return clamp; }
 
 /* ---------- 시세 매칭 ---------- */
 function matchItem(cat, text){
-  var t = compact(text);
+  var t = ocrCanon(compact(text));
   var best = null, bestScore = 0;
   var bestAny = null, bestAnyScore = 0;
   for(var i = 0; i < DB.length; i++){
@@ -1030,7 +1036,11 @@ function renderDetail(res){
     html += '<div class="finding-head"><span class="sev-tag ' + (p.level === 'ok' ? 'warn' : 'danger') + '" style="' + (p.level === 'ok' ? 'background:#15803D' : '') + '">' + (p.level === 'ok' ? '정상범위' : (p.level === 'warn' ? '주의' : '위험')) + '</span><h4>' + esc(p.item.name) + '</h4></div>';
     html += '<div class="frow"><b>내장 시세 범위</b><p>' + won(p.min) + ' ~ ' + won(p.max) + ' (중간값 ' + won(p.mid) + ')</p></div>';
     html += '<div class="frow"><b>판매가</b><p>' + won(p.price) + ' · 시세 중간값의 ' + Math.round(p.ratio * 100) + '%' + (res.priceFromText ? ' (판매글에서 읽음)' : '') + '</p></div>';
-    html += '<div class="frow"><b>판단</b><p>' + esc(p.text) + '. ' + (p.level === 'danger' ? '정상 거래라면 이 가격에 나올 이유가 없습니다. 물건이 없거나, 가품·도난품이거나, 선입금만 받고 사라지려는 경우가 대부분입니다.' : (p.level === 'warn' ? '구성품 누락·상태 하자·가품 가능성을 열어 두고 확인하세요.' : '가격만 보면 정상 범위입니다. 나머지 사기 신호를 함께 보세요.')) + '</p></div>';
+    html += '<div class="frow"><b>판단</b><p>' + (p.level === 'danger'
+      ? '시세 중간값의 ' + Math.round(p.ratio * 100) + '% 수준입니다. 정상 거래라면 이 가격에 나올 이유가 없습니다. 물건이 없거나, 가품·도난품이거나, 선입금만 받고 사라지려는 경우가 대부분입니다.'
+      : (p.level === 'warn'
+        ? '가격에 이유가 있을 수 있습니다. 구성품 누락·상태 하자·가품 가능성을 열어 두고 확인하세요.'
+        : '가격만 봐서는 정상 범위입니다. 나머지 사기 신호와 아래 체크리스트를 함께 보세요.')) + '</p></div>';
     if(res.crossCat) html += '<span class="missing">선택한 카테고리와 다른 품목으로 인식됐어요. 카테고리를 바꿔 다시 판독해 보세요.</span>';
     html += '</div>';
   } else if(res.item){
