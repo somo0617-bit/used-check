@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사기컷 — 중고거래 사기·적정가 10초 스캐너</title>
+<meta name="description" content="중고거래 판매글 사진 한 장으로 사기 패턴과 시세 괴리를 신호등 3줄로 판독하는 무료 웹앱. 카톡 유도, 가짜 안전결제, 선입금, 반값 급매를 10초 만에 확인하고 적정 시세와 판매자 확인 질문까지 받아보세요.">
+<meta name="keywords" content="중고거래 사기, 당근 사기, 번개장터 사기, 중고 사기 판별, 적정가, 시세, 급매 사기, 가짜 안전결제, 선입금 사기, 명품 가품, 사기컷">
+<meta name="theme-color" content="#0B1220">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://somo0617-bit.github.io/used-check/">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="사기컷">
+<meta property="og:url" content="https://somo0617-bit.github.io/used-check/">
+<meta property="og:title" content="사기컷 — 중고거래 사기·적정가 10초 스캐너">
+<meta property="og:description" content="결제 전에 10초. 판매글 사진 한 장으로 사기 신호와 시세 괴리를 신호등 3줄로 판독합니다.">
+<meta property="og:image" content="https://somo0617-bit.github.io/used-check/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사기컷 — 중고거래 사기·적정가 10초 스캐너">
+<meta name="twitter:description" content="결제 전에 10초. 판매글 사진 한 장으로 사기 신호와 시세 괴리를 신호등 3줄로 판독합니다.">
+<meta name="twitter:image" content="https://somo0617-bit.github.io/used-check/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"사기컷","url":"https://somo0617-bit.github.io/used-check/","description":"중고거래 판매글을 사진이나 텍스트로 판독해 사기 패턴과 적정 시세 괴리를 신호등 3줄로 알려주는 무료 웹앱","applicationCategory":"UtilityApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+<style>
+:root{
+  --bg:#F2F5F9; --card:#FFFFFF; --ink:#0F172A; --muted:#64748B; --line:#E2E8F0;
+  --brand:#2563EB; --brand-dark:#1D4ED8; --navy:#0B1220;
+  --red:#E11D48; --red-bg:#FFF1F3; --red-line:#FECDD6;
+  --amber:#D97706; --amber-bg:#FFF8E6; --amber-line:#FDE1A3;
+  --green:#15803D; --green-bg:#EEFCF3; --green-line:#BBF7D0;
+  --radius:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button{font-family:inherit;cursor:pointer;border:0}
+h1,h2,h3,h4,p,ol,ul,blockquote{margin:0}
+.hero{background:radial-gradient(130% 110% at 88% -10%, #7F1D3A 0%, #0B1220 55%);color:#fff;padding:20px 20px 46px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(244,63,94,.26),transparent 65%);pointer-events:none}
+.hero-inner{max-width:488px;margin:0 auto;position:relative;z-index:1}
+.hero-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo-light{display:inline-flex;flex-direction:column;gap:2.5px;background:#111C30;border:1px solid rgba(255,255,255,.14);padding:4px 5px;border-radius:999px}
+.logo-light i{display:block;width:9px;height:9px;border-radius:50%}
+.logo-light i:nth-child(1){background:#FF3B5C}
+.logo-light i:nth-child(2){background:#FFB020}
+.logo-light i:nth-child(3){background:#22C55E}
+.pill-free{font-size:12px;font-weight:700;color:#FFD9E1;background:rgba(244,63,94,.18);border:1px solid rgba(244,63,94,.4);padding:5px 10px;border-radius:999px}
+.hero h1{font-size:29px;line-height:1.25;letter-spacing:-.035em;font-weight:800}
+.hero h1 em{font-style:normal;color:#FDA4AF}
+.hero p{margin-top:10px;color:#C3CBD9;font-size:15px;line-height:1.55}
+.hero-stats{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.hero-stats span{font-size:12.5px;font-weight:600;color:#E5EAF3;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:6px 10px;border-radius:999px}
+.wrap{max-width:520px;margin:-26px auto 0;padding:0 16px 40px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 10px 30px rgba(15,23,42,.06);margin-bottom:16px}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cat-btn{display:flex;align-items:center;gap:7px;padding:11px 10px;border-radius:13px;background:#F1F5F9;border:1.5px solid transparent;font-size:13.5px;font-weight:700;color:#475569;text-align:left;line-height:1.3;transition:.16s}
+.cat-btn .c-emoji{font-size:17px;line-height:1}
+.cat-btn.active{background:#EFF4FF;border-color:#93B4F8;color:#1E3A8A;box-shadow:0 2px 8px rgba(37,99,235,.12)}
+.mode-hint{font-size:13px;color:var(--muted);margin:11px 2px 13px;line-height:1.5}
+.upload{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;border:1.5px dashed #B9C5D8;border-radius:16px;padding:22px 14px;background:linear-gradient(180deg,#F8FAFF,#F3F6FB);cursor:pointer;transition:.18s}
+.upload:active{transform:scale(.99);background:#EDF2FF}
+.upload.busy{opacity:.55;pointer-events:none}
+.upload-icon{font-size:30px;line-height:1}
+.upload-title{font-weight:800;font-size:16px;letter-spacing:-.02em}
+.upload-sub{font-size:12.5px;color:var(--muted)}
+.ocr-box{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#FBFCFE}
+.ocr-head{display:flex;gap:10px;align-items:center}
+.ocr-head img{width:60px;height:60px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff;flex-shrink:0}
+.ocr-meta{flex:1;min-width:0}
+.ocr-meta b{display:block;font-size:13.5px}
+#ocrStatus{font-size:12.5px;color:var(--muted);line-height:1.45}
+.bar{height:7px;background:#E7ECF4;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#FB7185,#E11D48);transition:width .25s}
+.bar.err i{background:#94A3B8}
+.or{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:#94A3B8;font-size:12px;font-weight:600}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+textarea#docText{width:100%;min-height:132px;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-family:inherit;font-size:14.5px;line-height:1.65;color:var(--ink);background:#FBFCFE;resize:vertical;outline:none;transition:.15s}
+textarea#docText:focus{border-color:#93B4F8;background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.08)}
+.price-row{display:flex;align-items:center;gap:9px;margin-top:10px;background:#F8FAFC;border:1.5px solid var(--line);border-radius:13px;padding:9px 12px}
+.price-row label{font-size:13px;font-weight:800;color:#475569;white-space:nowrap}
+.price-row input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-family:inherit;font-size:16px;font-weight:800;color:var(--ink);text-align:right;letter-spacing:-.02em}
+.price-row input::placeholder{font-weight:600;color:#B6C1D0;font-size:14px}
+.price-row span{font-size:13.5px;font-weight:700;color:var(--muted)}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 18px;border-radius:14px;font-size:15.5px;font-weight:800;letter-spacing:-.02em;transition:.16s;width:100%}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:linear-gradient(180deg,#3B82F6,#1D4ED8);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.28)}
+.btn.ghost{background:#F1F5F9;color:#475569;width:auto;min-width:78px;padding:0 14px;font-weight:700;font-size:14px}
+.btn.pay{background:linear-gradient(180deg,#F43F5E,#BE123C);color:#fff;box-shadow:0 8px 20px rgba(190,18,60,.32);font-size:16px;min-height:54px}
+.btn.small{min-height:40px;font-size:13px;padding:0 12px;width:auto;border-radius:10px}
+.btn.outline{background:#fff;border:1.5px solid var(--line);color:#334155}
+.samples{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.samples-title{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:8px;letter-spacing:-.01em}
+.sample-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;margin-top:8px;transition:.16s}
+.sample-btn:hover{border-color:#93B4F8;background:#F8FAFF}
+.sample-btn:active{transform:scale(.99)}
+.sample-btn .s-emoji{width:38px;height:38px;border-radius:11px;background:#EEF2FF;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.sample-btn b{display:block;font-size:14px;letter-spacing:-.02em;line-height:1.35}
+.sample-btn small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+
+/* ===== 결과 ===== */
+#resultSection{scroll-margin-top:12px}
+.summary-card{position:relative;overflow:hidden;padding:18px}
+.summary-card[data-level="red"]{border-color:var(--red-line);background:linear-gradient(180deg,#FFF5F7 0%,#fff 62%)}
+.summary-card[data-level="yellow"]{border-color:var(--amber-line);background:linear-gradient(180deg,#FFFAF0 0%,#fff 62%)}
+.summary-card[data-level="green"]{border-color:var(--green-line);background:linear-gradient(180deg,#F2FDF6 0%,#fff 62%)}
+.summary-head{display:flex;align-items:center;gap:12px}
+.traffic{display:flex;flex-direction:column;gap:4px;background:#0B1220;padding:7px 8px;border-radius:999px;width:34px;flex-shrink:0}
+.traffic i{width:18px;height:18px;border-radius:50%;background:#2A3548;display:block}
+.traffic[data-on="red"] i:nth-child(1){background:#FF3B5C;box-shadow:0 0 12px rgba(255,59,92,.95)}
+.traffic[data-on="yellow"] i:nth-child(2){background:#FFB020;box-shadow:0 0 12px rgba(255,176,32,.95)}
+.traffic[data-on="green"] i:nth-child(3){background:#22C55E;box-shadow:0 0 12px rgba(34,197,94,.95)}
+.summary-label{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.summary-head h2{font-size:20px;letter-spacing:-.03em;line-height:1.28;margin-top:1px}
+.summary-card[data-level="red"] h2{color:var(--red)}
+.summary-card[data-level="yellow"] h2{color:#B45309}
+.summary-card[data-level="green"] h2{color:var(--green)}
+.three-lines{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+.three-lines li{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.82);border:1px solid rgba(15,23,42,.07);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:700;line-height:1.5;letter-spacing:-.02em}
+.three-lines li .e{font-size:16px;line-height:1.35;flex-shrink:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px;border:1px solid transparent}
+.chip.red{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+.chip.amber{background:var(--amber-bg);color:#B45309;border-color:var(--amber-line)}
+.chip.green{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+.chip.gray{background:#F1F5F9;color:#475569;border-color:var(--line)}
+
+.gauge-wrap{margin-top:14px;background:#fff;border:1px solid rgba(15,23,42,.07);border-radius:12px;padding:11px 12px}
+.gauge-top{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:#475569;margin-bottom:7px}
+.gauge-top b{font-size:15px;letter-spacing:-.02em}
+.gauge{height:10px;border-radius:999px;background:linear-gradient(90deg,#BBF7D0 0%,#FDE68A 45%,#FECDD6 78%,#E11D48 100%);position:relative}
+.gauge .mark{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:#0F172A;box-shadow:0 0 0 2px #fff;transform:translateX(-2px);transition:left .4s}
+.gauge-scale{display:flex;justify-content:space-between;font-size:10.5px;color:#94A3B8;margin-top:5px;font-weight:700}
+
+.pbar{background:#fff;border:1px solid rgba(15,23,42,.07);border-radius:12px;padding:11px 12px;margin-top:9px}
+.pbar-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:#475569}
+.pbar-head b{font-size:13px;color:#0F172A}
+.pbar-row{display:flex;align-items:center;gap:8px;margin-top:7px}
+.pbar-row small{font-size:11px;font-weight:800;color:#94A3B8;width:40px;flex-shrink:0}
+.pbar-track{flex:1;height:9px;background:#EDF1F7;border-radius:999px;overflow:hidden}
+.pbar-track i{display:block;height:100%;border-radius:999px;transition:width .5s}
+.pbar-track i.mid{background:linear-gradient(90deg,#94A3B8,#64748B)}
+.pbar-track i.ask{background:linear-gradient(90deg,#F43F5E,#BE123C)}
+.pbar-track i.ask.ok{background:linear-gradient(90deg,#34D399,#15803D)}
+.pbar-track i.ask.warn{background:linear-gradient(90deg,#FBBF24,#D97706)}
+
+.detail-card{padding:18px}
+.detail-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.detail-top h3{font-size:17px;letter-spacing:-.03em}
+.lock-badge{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:#F1F5F9;color:#475569;border:1px solid var(--line)}
+.lock-badge.open{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+.detail-locked{position:relative}
+.detail-locked.locked .detail-inner{filter:blur(6px);pointer-events:none;user-select:none;max-height:470px;overflow:hidden}
+.detail-locked.locked::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.72) 42%,rgba(255,255,255,.98) 66%);pointer-events:none;z-index:1}
+.lock-overlay{position:absolute;left:-6px;right:-6px;bottom:-6px;z-index:2;display:flex;justify-content:center;padding:14px 8px 4px}
+.detail-locked:not(.locked) .lock-overlay{display:none}
+.lock-box{width:100%;background:#fff;border:1.5px solid #E2E8F0;border-radius:18px;padding:18px 16px 14px;text-align:center;box-shadow:0 14px 34px rgba(15,23,42,.14)}
+.lock-ico{font-size:26px;line-height:1}
+.lock-box b{display:block;font-size:15.5px;letter-spacing:-.02em;margin-top:6px}
+.lock-box p{font-size:13px;color:var(--muted);line-height:1.55;margin:6px 0 12px}
+.lock-box small{display:block;font-size:11.5px;color:#94A3B8;margin-top:8px}
+
+.detail-inner{display:flex;flex-direction:column;gap:18px}
+.sec-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:#334155;letter-spacing:-.01em;margin-bottom:8px}
+.finding{border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:8px;background:#fff}
+.finding.sev-danger{border-color:var(--red-line);background:linear-gradient(180deg,#FFF7F8,#fff 50%)}
+.finding.sev-warn{border-color:var(--amber-line);background:linear-gradient(180deg,#FFFAF0,#fff 50%)}
+.finding-head{display:flex;align-items:flex-start;gap:8px}
+.sev-tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;flex-shrink:0;margin-top:2px;white-space:nowrap}
+.sev-tag.danger{background:var(--red);color:#fff}
+.sev-tag.warn{background:#F59E0B;color:#fff}
+.finding-head h4{font-size:15px;line-height:1.4;letter-spacing:-.02em}
+.quote{margin:9px 0 0;padding:9px 11px;background:#F8FAFC;border-left:3px solid #CBD5E1;border-radius:8px;font-size:13px;color:#475569;line-height:1.55}
+.frow{margin-top:9px}
+.frow b{display:block;font-size:12px;font-weight:800;color:#64748B;margin-bottom:2px;letter-spacing:-.01em}
+.frow p{font-size:13.5px;line-height:1.6;color:#334155}
+.missing{display:inline-block;margin-top:9px;font-size:12px;font-weight:700;color:#64748B;background:#F1F5F9;border-radius:8px;padding:4px 9px}
+.copy-card{border:1px solid #C7D7FE;background:#F5F8FF;border-radius:14px;padding:12px 13px;margin-top:8px}
+.copy-card p{font-size:13.5px;line-height:1.65;color:#1E293B}
+.copy-card .cc-foot{display:flex;justify-content:flex-end;margin-top:8px}
+.q-item{display:flex;gap:10px;align-items:flex-start;border:1px solid #C7D7FE;background:#F5F8FF;border-radius:14px;padding:12px 13px;margin-top:8px}
+.q-num{width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.q-item p{flex:1;font-size:13.5px;line-height:1.6;color:#1E293B;font-weight:600}
+.q-item .copy-btn{background:#fff;border:1px solid #C7D7FE;color:#1D4ED8;font-size:11.5px;font-weight:800;padding:5px 8px;border-radius:8px;flex-shrink:0;margin-top:2px}
+.pass-list{display:flex;flex-direction:column;gap:6px}
+.pass-item{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#334155;background:#F6FBF8;border:1px solid #D3F0DD;border-radius:10px;padding:8px 11px;line-height:1.5}
+.check-list{display:flex;flex-direction:column;gap:7px;list-style:none;padding:0;margin:0}
+.check-list li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:#334155;background:#FBFCFE;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.check-list li span:first-child{color:#2563EB;font-weight:900;flex-shrink:0}
+.disclaimer{font-size:11.5px;color:#94A3B8;line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
+.result-foot{display:flex;justify-content:center;margin-top:4px}
+
+.links-card{padding:16px 18px}
+.links-card h3{font-size:14.5px;letter-spacing:-.02em;margin-bottom:4px}
+.links-card > p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:10px}
+.link-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.link-item{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 10px;text-decoration:none;color:#1E293B;font-size:12.5px;font-weight:700;line-height:1.35;transition:.15s}
+.link-item:hover{border-color:#93B4F8;background:#F8FAFF}
+.link-item span{font-size:15px}
+
+/* ===== 모달 ===== */
+.modal-backdrop{position:fixed;inset:0;background:rgba(8,15,30,.55);backdrop-filter:blur(3px);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:16px}
+@media(min-width:560px){.modal-backdrop{align-items:center}}
+.modal{width:100%;max-width:420px;background:#fff;border-radius:22px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal .m-icon{width:48px;height:48px;border-radius:14px;background:#FFE9EE;display:flex;align-items:center;justify-content:center;font-size:24px}
+.modal h3{font-size:19px;letter-spacing:-.03em;margin-top:12px}
+.modal .m-price{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.modal .m-price b{font-size:26px;letter-spacing:-.03em;color:var(--ink)}
+.modal .m-price span{font-size:13px;color:var(--muted)}
+.modal p{font-size:14px;color:#475569;line-height:1.6;margin-top:10px}
+.modal .m-note{font-size:12px;color:#94A3B8;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;line-height:1.55}
+.modal .m-btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.modal ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.modal ul li{display:flex;gap:7px;font-size:13.5px;color:#334155;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#0F172A;color:#fff;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;z-index:60;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer.page-foot{text-align:center;font-size:11.5px;color:#94A3B8;line-height:1.7;padding:6px 8px 20px}
+footer.page-foot b{color:#64748B}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="logo"><span class="logo-light"><i></i><i></i><i></i></span>사기컷</div>
+      <span class="pill-free">핵심 판정 100% 무료</span>
+    </div>
+    <h1>중고거래, 결제 전에<br><em>10초</em> 만에 컷</h1>
+    <p>사기 패턴과 시세 괴리를 신호등 3줄로 알려드려요. 당근·번개장터 캡처 사진 한 장이면 끝.</p>
+    <div class="hero-stats">
+      <span>🔴 위험 · 🟡 주의 · 🟢 양호</span>
+      <span>사기 패턴 34개 · 시세 60종</span>
+      <span>사진·글 서버 전송 0건</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="inputCard" aria-label="판매글 입력">
+    <div class="cat-grid" role="tablist" aria-label="카테고리">
+      <button class="cat-btn active" data-cat="device" role="tab" aria-selected="true" type="button"><span class="c-emoji">📱</span> 전자기기 <small style="font-weight:600;color:#64748B">애플·삼성·게임기</small></button>
+      <button class="cat-btn" data-cat="luxury" role="tab" aria-selected="false" type="button"><span class="c-emoji">👜</span> 명품가방·지갑</button>
+      <button class="cat-btn" data-cat="fashion" role="tab" aria-selected="false" type="button"><span class="c-emoji">👟</span> 스니커즈·의류</button>
+      <button class="cat-btn" data-cat="watch" role="tab" aria-selected="false" type="button"><span class="c-emoji">⌚</span> 시계·카메라</button>
+    </div>
+    <p class="mode-hint" id="catHint">아이폰·갤럭시·스위치·PS5 같은 전자기기의 사기 신호와 시세를 판독해요.</p>
+
+    <label class="upload" id="uploadBox" for="fileInput">
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <span class="upload-icon" aria-hidden="true">📷</span>
+      <span class="upload-title">캡처·물건 사진으로 판독</span>
+      <span class="upload-sub">당근·번개장터 판매글 캡처, 채팅 캡처 · 기기 안에서만 읽어요</span>
+    </label>
+
+    <div class="ocr-box" id="ocrBox" hidden>
+      <div class="ocr-head">
+        <img id="ocrPreview" alt="불러온 판매글 이미지">
+        <div class="ocr-meta">
+          <b id="ocrTitle">사진에서 글자를 읽고 있어요</b>
+          <span id="ocrStatus">잠시만 기다려 주세요…</span>
+        </div>
+      </div>
+      <div class="bar" id="ocrBarWrap"><i id="ocrBar"></i></div>
+    </div>
+
+    <div class="or">또는 글자로 직접</div>
+
+    <textarea id="docText" aria-label="판매글 내용" placeholder="판매글 내용을 여기에 붙여넣으세요. 사진을 불러오면 인식된 글자가 이곳에 채워져요."></textarea>
+
+    <div class="price-row">
+      <label for="priceInput">판매가</label>
+      <input id="priceInput" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 550000">
+      <span>원</span>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn ghost" id="clearBtn" type="button">지우기</button>
+      <button class="btn primary" id="scanBtn" type="button">사기·적정가 판독하기 <span aria-hidden="true">→</span></button>
+    </div>
+
+    <div class="samples">
+      <div class="samples-title">원클릭 체험 샘플</div>
+      <button class="sample-btn" data-sample="1" type="button">
+        <span class="s-emoji">📱</span>
+        <span><b>반값 아이폰 + 카톡 유도 + 가짜 안전결제</b><small>전자기기 · 전형적인 선입금 사기</small></span>
+      </button>
+      <button class="sample-btn" data-sample="2" type="button">
+        <span class="s-emoji">👜</span>
+        <span><b>영수증 없는 샤넬 + 선물받음 + 선입금</b><small>명품가방 · 가품·사기 혼합형</small></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="resultSection" hidden aria-live="polite">
+    <div class="card summary-card" id="summaryCard" data-level="red">
+      <div class="summary-head">
+        <div class="traffic" id="traffic" data-on="red" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div>
+          <span class="summary-label">10초 판정 결과</span>
+          <h2 id="summaryTitle">위험 신호</h2>
+        </div>
+      </div>
+      <ol class="three-lines" id="threeLines"></ol>
+
+      <div class="gauge-wrap">
+        <div class="gauge-top"><span>사기 위험도</span><b id="gaugeVal">0점</b></div>
+        <div class="gauge"><i class="mark" id="gaugeMark" style="left:0%"></i></div>
+        <div class="gauge-scale"><span>0 안전</span><span>50</span><span>100 위험</span></div>
+      </div>
+
+      <div class="pbar" id="pbar" hidden>
+        <div class="pbar-head"><span id="pbarRange">시세</span><b id="pbarAsk">판매가</b></div>
+        <div class="pbar-row"><small>시세</small><div class="pbar-track"><i class="mid" style="width:100%"></i></div></div>
+        <div class="pbar-row"><small>판매가</small><div class="pbar-track"><i class="ask" id="pbarAskBar" style="width:0%"></i></div></div>
+      </div>
+
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="card detail-card" id="detailCard">
+      <div class="detail-top">
+        <h3>정밀 판별 리포트</h3>
+        <span class="lock-badge" id="lockBadge">🔒 잠금</span>
+      </div>
+      <div class="detail-locked locked" id="detailLocked">
+        <div class="detail-inner" id="detailInner"></div>
+        <div class="lock-overlay" id="lockOverlay">
+          <div class="lock-box">
+            <div class="lock-ico">🔒</div>
+            <b>사기 근거·체크리스트·질문 3개가 잠겨 있어요</b>
+            <p>왜 위험한지 문장별 근거, 정품·상태 확인 포인트, 판매자에게 그대로 보낼 확인 질문 3개를 한 번에 엽니다.</p>
+            <button class="btn pay" id="unlockBtn" type="button">1,900원 정밀 판별 리포트 보기</button>
+            <small>지금은 테스트 기간이라 무료로 열려요 · 결제 정보 입력 없음</small>
+          </div>
+        </div>
+      </div>
+      <div class="result-foot">
+        <button class="btn outline small" id="againBtn" type="button">↑ 다른 판매글 판독하기</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card links-card" aria-label="공식 조회 링크">
+    <h3>결제 전에 직접 조회하세요</h3>
+    <p>판매자 계좌·번호·기기 이력을 공식 사이트에서 확인할 수 있어요. (새 창으로 열립니다)</p>
+    <div class="link-list">
+      <a class="link-item" href="https://www.thecheat.co.kr" target="_blank" rel="noopener noreferrer"><span>🕵️</span> 더치트 사기 이력 조회</a>
+      <a class="link-item" href="https://ecrm.police.go.kr" target="_blank" rel="noopener noreferrer"><span>🚓</span> 경찰청 사이버범죄 신고</a>
+      <a class="link-item" href="https://accounts.kfb.or.kr" target="_blank" rel="noopener noreferrer"><span>🏦</span> 금감원 계좌 조회</a>
+      <a class="link-item" href="https://www.lost112.go.kr" target="_blank" rel="noopener noreferrer"><span>📵</span> 분실·도난 기기 조회</a>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <b>사기컷</b>은 입력한 글과 사진을 기기 안에서만 처리합니다. 서버 전송·저장 없음.<br>
+    판정은 일반적인 사기 패턴 규칙과 내장 시세 참고표에 따른 것으로, 실제 거래의 안전을 보증하지 않습니다.
+  </footer>
+</main>
+
+<div class="modal-backdrop" id="payModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+    <div class="m-icon">🔓</div>
+    <h3 id="payTitle">정밀 판별 리포트</h3>
+    <div class="m-price"><b>1,900원</b><span>/ 1회 · 판매글 1건</span></div>
+    <p>잠긴 부분을 열면 이런 내용이 나와요.</p>
+    <ul>
+      <li>✅ <span>위험 신호별 근거 문장과 대응 방법</span></li>
+      <li>✅ <span>내장 시세표 기준 적정가 계산</span></li>
+      <li>✅ <span>카테고리별 정품·상태 확인 체크리스트</span></li>
+      <li>✅ <span>판매자에게 그대로 보낼 확인 질문 3개 (복사)</span></li>
+    </ul>
+    <div class="m-note">지금은 <b>테스트 기간</b>이라 결제 없이 무료로 열립니다. 카드·계좌 정보를 받지 않습니다.</div>
+    <div class="m-btns">
+      <button class="btn primary" id="modalFreeBtn" type="button">테스트 기간 무료 체험 열기</button>
+      <button class="btn ghost" id="modalCloseBtn" type="button" style="width:100%">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   사기컷 — 클라이언트 전용 판독 엔진
+   입력: 카테고리 + 판매글 텍스트 + 판매가
+   처리: 브라우저 안에서만 (외부 전송 없음)
+   ========================================================= */
+window.__appErrors = [];
+window.addEventListener('error', function(e){ window.__appErrors.push(String(e.message || e.error || 'error')); });
+window.addEventListener('unhandledrejection', function(e){ window.__appErrors.push('unhandledrejection: ' + String(e.reason && e.reason.message || e.reason)); });
+
+var $ = function(id){ return document.getElementById(id); };
+var PAY_URL = '';  // 결제 링크를 붙일 자리 (비어 있으면 테스트 무료 열람)
+
+var CATS = {
+  device:  { label:'전자기기', emoji:'📱', hint:'아이폰·갤럭시·스위치·PS5 같은 전자기기의 사기 신호와 시세를 판독해요.' },
+  luxury:  { label:'명품가방·지갑', emoji:'👜', hint:'샤넬·루이비통·구찌 같은 명품의 가품 신호와 시세를 판독해요.' },
+  fashion: { label:'스니커즈·의류', emoji:'👟', hint:'조던·덩크·패딩 같은 한정판·명품 의류의 정품 신호와 시세를 판독해요.' },
+  watch:   { label:'시계·카메라', emoji:'⌚', hint:'롤렉스·오메가·카메라 바디의 정품 신호와 시세를 판독해요.' }
+};
+
+/* ---------- 내장 시세 참고표 (2026년 12월 기준 추정, 중고 정상 거래가 범위) ---------- */
+var DB_RAW = [
+  ['device','아이폰 17 프로 맥스',1500000,1850000,['아이폰17프로맥스','아이폰17프맥','17프로맥스','iphone17promax']],
+  ['device','아이폰 17 프로',1350000,1650000,['아이폰17프로','iphone17pro']],
+  ['device','아이폰 17',1050000,1250000,['아이폰17','iphone17']],
+  ['device','아이폰 16 프로 맥스',1150000,1400000,['아이폰16프로맥스','아이폰16프맥','16프로맥스']],
+  ['device','아이폰 16 프로',980000,1200000,['아이폰16프로','iphone16pro']],
+  ['device','아이폰 16',800000,960000,['아이폰16','iphone16']],
+  ['device','아이폰 15 프로',760000,950000,['아이폰15프로','iphone15pro']],
+  ['device','아이폰 15',600000,760000,['아이폰15','iphone15']],
+  ['device','아이폰 14 프로',560000,700000,['아이폰14프로','iphone14pro']],
+  ['device','아이폰 13',400000,520000,['아이폰13','iphone13']],
+  ['device','갤럭시 S25 울트라',1150000,1450000,['갤럭시S25울트라','S25울트라','s25ultra']],
+  ['device','갤럭시 S25',780000,980000,['갤럭시S25','galaxys25']],
+  ['device','갤럭시 S24 울트라',800000,1000000,['갤럭시S24울트라','S24울트라']],
+  ['device','갤럭시 Z 플립 6',650000,880000,['Z플립6','플립6','zflip6']],
+  ['device','갤럭시 버즈 3 프로',140000,210000,['버즈3프로','버즈3','buds3']],
+  ['device','에어팟 프로 2',170000,250000,['에어팟프로2','에어팟프로','airpodspro2']],
+  ['device','에어팟 4',140000,200000,['에어팟4','airpods4']],
+  ['device','에어팟 맥스',450000,620000,['에어팟맥스','airpodsmax']],
+  ['device','애플워치 울트라 2',680000,880000,['애플워치울트라2','울트라2','watchultra2']],
+  ['device','애플워치 시리즈 10',350000,520000,['애플워치시리즈10','애플워치10','워치10']],
+  ['device','맥북 프로 M4 14인치',1800000,2350000,['맥북프로M4','맥북프로14','macbookproM4']],
+  ['device','맥북 에어 M3',1000000,1300000,['맥북에어M3','맥북에어','macbookairM3']],
+  ['device','아이패드 프로 11 M4',1100000,1450000,['아이패드프로M4','아이패드프로11']],
+  ['device','아이패드 에어 M2',650000,880000,['아이패드에어M2','아이패드에어']],
+  ['device','닌텐도 스위치 2',420000,560000,['스위치2','닌텐도스위치2','switch2']],
+  ['device','닌텐도 스위치 OLED',230000,320000,['스위치OLED','닌텐도스위치','닌텐도스위치OLED']],
+  ['device','플레이스테이션 5 슬림',470000,600000,['플스5슬림','PS5슬림','ps5슬림']],
+  ['device','플레이스테이션 5 프로',780000,950000,['플스5프로','PS5프로','ps5pro']],
+  ['device','다이슨 에어랩',330000,460000,['에어랩','다이슨에어랩','airwrap']],
+  ['device','다이슨 V15 무선청소기',380000,520000,['다이슨V15','다이슨','dysonv15']],
+  ['device','소니 WH-1000XM5',240000,320000,['WH-1000XM5','1000XM5','wh1000xm5']],
+  ['device','로지텍 MX 마스터 3S',80000,120000,['MX마스터3S','MX마스터3']],
+
+  ['luxury','샤넬 클래식 플랩백 미디엄',8500000,11000000,['클래식플랩백','샤넬클래식플랩','샤넬클래식','chanelclassic']],
+  ['luxury','샤넬 클래식 WOC',3800000,5200000,['샤넬WOC','샤넬지갑','chanelwoc']],
+  ['luxury','샤넬 보이백',6000000,8000000,['샤넬보이백','보이백','boychanel']],
+  ['luxury','루이비통 네버풀 MM',1500000,2100000,['네버풀','루이비통네버풀','neverfull']],
+  ['luxury','루이비통 스피디 25',1400000,1950000,['스피디25','루이비통스피디','루이비통스피디25']],
+  ['luxury','루이비통 포쉐트 메티스',2200000,2900000,['포쉐트메티스','메티스','pochette']],
+  ['luxury','구찌 마몬트 숄더백',1300000,1800000,['마몬트','구찌마몬트','marmont']],
+  ['luxury','디올 레이디 디올 미디엄',5200000,6800000,['레이디디올','레디디올','ladydior']],
+  ['luxury','셀린느 트리오백',1800000,2400000,['트리오백','셀린느트리오','celine']],
+  ['luxury','프라다 리에디션 2005',1700000,2300000,['리에디션2005','프라다리에디션','reedition']],
+  ['luxury','에르메스 가든파티 30',3200000,4300000,['가든파티','에르메스가든','gardenparty']],
+  ['luxury','발렌시아가 시티 백',1100000,1600000,['발렌시아가시티','시티백','balenciaga']],
+
+  ['fashion','나이키 에어조던 1 하이 시카고',380000,700000,['조던1시카고','에어조던1','조던1','aj1']],
+  ['fashion','나이키 덩크 로우 판다',110000,170000,['덩크로우판다','덩크로우','덩크','dunk']],
+  ['fashion','뉴발란스 993',190000,270000,['뉴발란스993','뉴발993','nb993']],
+  ['fashion','아디다스 이지부스트 350',200000,340000,['이지부스트','이지350','yeezy350']],
+  ['fashion','노스페이스 눕시 패딩',230000,340000,['눕시','노스페이스눕시','nuptse']],
+  ['fashion','몽클레어 마야',1250000,1750000,['몽클마야','몽클레어마야','몽클레어','moncler']],
+  ['fashion','캐나다구스 익스페디션',1150000,1650000,['캐나다구스','익스페디션','canadagoose']],
+  ['fashion','스톤아일랜드 와펜 맨투맨',240000,370000,['스톤아일랜드','스톤아일','stoneisland']],
+
+  ['watch','롤렉스 서브마리너 데이트',11500000,15500000,['서브마리너','롤렉스서브','submariner']],
+  ['watch','롤렉스 데이토나',34000000,44000000,['데이토나','롤렉스데이토나','daytona']],
+  ['watch','오메가 스피드마스터 문워치',4800000,6500000,['문워치','스피드마스터','moonwatch']],
+  ['watch','까르띠에 탱크 머스트',3200000,4300000,['탱크머스트','까르띠에탱크','tankmust']],
+  ['watch','소니 A7M4',2200000,2700000,['A7M4','소니A7','sonya7']],
+  ['watch','캐논 EOS R6 마크2',2300000,2900000,['EOSR6','R6마크2','canonr6']],
+  ['watch','후지필름 X100VI',1950000,2500000,['X100VI','후지X100','fujix100']],
+  ['watch','라이카 Q3',7300000,8800000,['라이카Q3','leicaq3']]
+];
+var DB = DB_RAW.map(function(r){
+  return { cat:r[0], name:r[1], min:r[2], max:r[3], keys:r[4].map(compact) };
+});
+function compact(s){ return String(s == null ? '' : s).replace(/[^0-9a-z가-힣]/gi, ''); }
+
+/* ---------- 사기 패턴 규칙 ---------- */
+var RULES = [
+  { id:'kakao', sev:'danger', w:14, label:'카톡·오픈채팅으로 유도',
+    keys:['카톡','카카오톡','카카오ID','오픈채팅','오픈챗','카톡아이디','katalk','kakao'],
+    why:'판매 플랫폼 밖으로 대화를 옮기면 신고·증거 확보가 어려워집니다. 실제 사기의 1단계가 거의 항상 이 대화 이동입니다.',
+    tip:'플랫폼 채팅 밖으로 나가지 마세요. 상대가 계속 카톡을 요구하면 그 자체로 거래를 접는 게 맞습니다.' },
+  { id:'telegram', sev:'danger', w:16, label:'텔레그램으로 유도',
+    keys:['텔레그램','텔레그램ID','telegram','텔레'],
+    why:'텔레그램은 번호·아이디만으로 대화가 되고 수사 협조가 어려워, 선입금 사기가 가장 많이 옮겨간 채널입니다.',
+    tip:'텔레그램 링크·아이디가 나오면 거래를 중단하고 플랫폼에 신고하세요.' },
+  { id:'outside_link', sev:'danger', w:12, label:'외부 링크로 유도',
+    keys:['bit.ly','링크','바로가기','주소클릭','클릭하면','아래링크'],
+    rx:[/https?:\/\//],
+    why:'판매글에 외부 주소를 붙이는 것은 플랫폼 안전결제를 우회해 돈만 받아 가려는 전형적인 수법입니다.',
+    tip:'상대가 준 링크는 절대 열지 말고, 결제는 반드시 거래 앱의 안전결제로만 하세요.' },
+  { id:'fake_safepay', sev:'danger', w:20, label:'가짜 안전결제(피싱) 의심',
+    keys:['안전결제','세이프페이','네이버페이링크','안전거래링크','가상계좌','에스크로'],
+    why:'"안전결제 링크를 보내줄게"는 가장 흔한 피싱 문구입니다. 진짜 안전결제는 상대가 링크로 보내주지 않고 거래 앱 안에서만 작동합니다.',
+    tip:'링크로 받은 결제창에는 절대 카드·계좌번호를 입력하지 마세요. 앱 안의 결제 버튼만 사용하세요.' },
+  { id:'deposit', sev:'danger', w:18, label:'선입금 먼저 요구',
+    keys:['선입금','입금먼저','먼저입금','계좌먼저','입금후발송','입금하면보내','입금확인후'],
+    why:'물건을 보기 전에 돈을 먼저 보내는 순간 회수할 방법이 거의 없습니다. 반값택배·택배 거래 사기의 핵심 수법입니다.',
+    tip:'직거래로 물건을 확인한 뒤 현장 결제, 또는 플랫폼 안전결제만 사용하세요.' },
+  { id:'bank_only', sev:'warn', w:8, label:'계좌이체만 고집',
+    keys:['계좌이체만','현금만','이체만','카드안','카드불가','페이안','페이불가','무통장'],
+    why:'기록이 남지 않는 계좌이체만 고집하면 분쟁 때 환불·신고가 어렵습니다.',
+    tip:'안전결제를 거부하고 계좌이체만 요구하면 거래를 피하세요.' },
+  { id:'banhak', sev:'danger', w:12, label:'반값택배·편의점택배만 고집',
+    keys:['반값택배','편의점택배','GS25','CU택배','편의점으로보내'],
+    why:'반값택배는 발송인 신원 확인이 느슨해 사기꾼이 가장 선호하는 방식입니다. "반값택배로 보내줄게"는 대표적 사기 문구입니다.',
+    tip:'반값택배만 고집하면 거래를 피하고, 꼭 받아야 한다면 플랫폼 안전결제로 결제하세요.' },
+  { id:'no_direct', sev:'danger', w:14, label:'직거래 회피',
+    keys:['직거래안','직거래불가','직거래어려','직거래사양','비대면','택배만','택배거래만'],
+    why:'직거래를 피하는 이유는 대부분 실물이 없거나 신원을 감추기 위해서입니다.',
+    tip:'직거래가 안 된다면 그 물건은 사지 않는 쪽이 안전합니다.' },
+  { id:'excuse', sev:'danger', w:10, label:'군인·출장·해외 핑계',
+    keys:['군인','군대','부대','출장중','출장이라','해외','유학','지방이라','제주라'],
+    why:'"군인이라 직거래가 안 된다", "출장 중이라 택배만"은 수년째 반복되는 사기 상투어입니다.',
+    tip:'신분을 숨기는 핑계로 판단하고 거래를 중단하세요.' },
+  { id:'no_receipt', sev:'warn', w:9, label:'영수증·보증서 없음',
+    keys:['영수증없','영수증분실','영수증이없','보증서없','보증서분실','박스없','구성품없'],
+    why:'영수증·보증서가 없으면 정품 확인과 도난 여부 확인이 어렵고, 나중에 되팔 때도 값이 크게 떨어집니다.',
+    tip:'구매 내역(카드·앱 결제 내역)이라도 받아 두세요. 없으면 가품·장물 가능성을 열어 두고 판단하세요.' },
+  { id:'gift', sev:'warn', w:8, label:'"선물받음"으로 이력 회피',
+    keys:['선물받','선물로받','지인에게받','선물이라','선물이에요'],
+    why:'정품 가품 논란에서 가장 자주 쓰이는 회피 문구입니다. 구매 이력이 없다는 뜻이라 정품 확인이 불가능합니다.',
+    tip:'감정서·보증카드가 없으면 가품으로 보고 가격을 판단하세요.' },
+  { id:'urgent', sev:'warn', w:7, label:'급매·급처로 판단 재촉',
+    keys:['급매','급처','오늘만','시간없','빨리','먼저주는','선착순'],
+    why:'생각할 시간을 주지 않고 결제를 재촉하는 것은 판단을 흐리게 만드는 사기 수법입니다.',
+    tip:'재촉이 심할수록 하루 미루세요. 좋은 물건은 하루 안에 사라지지 않습니다.' },
+  { id:'bulk', sev:'warn', w:8, label:'다량 재고·업자 냄새',
+    keys:['다량','여러개','재고','일괄','벌크','업자','대량'],
+    why:'개인 판매라면서 여러 개 재고를 언급하면 장물·가품 유통 가능성이 있습니다.',
+    tip:'사업자 판매인지 확인하고, 개인 거래로 신뢰를 요구하면 피하세요.' },
+  { id:'no_auth', sev:'danger', w:10, label:'정품 감정 거부',
+    keys:['감정안','감정거부','감정은안','정품인증안','정품확인안'],
+    why:'정품 감정을 거부하는 판매자는 대부분 가품을 알고 있습니다.',
+    tip:'명품·한정판은 감정 가능한 거래(전문 감정 후 결제)로만 진행하세요.' },
+  { id:'no_serial', sev:'warn', w:10, label:'시리얼·일련번호 확인 거부',
+    keys:['시리얼없','일련번호없','시리얼못','일련번호못','번호가없'],
+    why:'시리얼이 없거나 보여주지 못하면 도난품·가품·부품 교체품일 수 있습니다.',
+    tip:'설정 화면의 시리얼·IMEI 캡처를 받고, 기기와 박스가 일치하는지 확인하세요.' },
+  { id:'no_refund', sev:'warn', w:6, label:'환불·반품 불가 강조',
+    keys:['환불불가','반품불가','환불안','노환불','norefund','책임없'],
+    why:'받은 뒤 문제가 생겨도 돌려받을 근거를 미리 없애 두려는 문구입니다.',
+    tip:'이 문구만으로 사기는 아니지만, 다른 위험 신호와 겹치면 거래를 피하세요.' },
+  { id:'direct_import', sev:'warn', w:7, label:'직구·병행수입 언급',
+    keys:['직구','병행수입','면세','해외구매','해외직구'],
+    why:'병행·직구 제품은 AS와 정품 확인이 어렵고, 가품을 정품처럼 파는 통로로도 쓰입니다.',
+    tip:'국내 정품 AS 가능 여부와 구매 영수증을 확인하세요.' },
+  { id:'photo_theft', sev:'warn', w:8, label:'사진 도용 의심 표현',
+    keys:['사진은퍼온','인터넷사진','실물사진아님','사진대충','사진빌려'],
+    why:'남의 사진을 쓰는 판매자는 실물을 갖고 있지 않을 가능성이 높습니다.',
+    tip:'오늘 날짜와 판매글 메모를 함께 찍은 실물 사진을 요구하세요.' },
+  { id:'id_pw', sev:'danger', w:20, label:'아이디·비밀번호·인증번호 요구',
+    keys:['비밀번호','비번','아이디알려','인증번호','인증코드','OTP'],
+    why:'인증번호를 알려주면 계좌·계정이 그대로 넘어갑니다. 어떤 거래에서도 요구할 이유가 없습니다.',
+    tip:'인증번호·비밀번호는 절대 알려주지 말고, 요구 자체를 신고하세요.' },
+  { id:'remote', sev:'danger', w:20, label:'원격제어 프로그램 요구',
+    keys:['팀뷰어','원격','애니데스크','anydesk','teamviewer'],
+    why:'원격 접속을 허용하면 폰 화면의 은행 앱까지 조작당합니다.',
+    tip:'원격 앱 설치를 요구하면 100% 사기입니다. 설치하지 말고 신고하세요.' },
+  { id:'job', sev:'danger', w:14, label:'대리구매·알바 제안',
+    keys:['대리구매','구매대행','알바','부업','고수익','수수료드려요'],
+    why:'"구매만 해주면 수수료를 준다"는 계좌·명의를 넘겨받으려는 수법입니다.',
+    tip:'돈을 벌게 해준다는 명목의 거래는 전부 보이스피싱·명의도용으로 이어집니다.' },
+  { id:'extra_fee', sev:'danger', w:10, label:'통관·세관·수수료 추가금 요구',
+    keys:['통관','세관','관세','수수료추가','비용추가','보증금내'],
+    why:'약속한 금액 외에 명목을 붙여 추가 입금을 요구하는 것은 전형적인 먹튀 패턴입니다.',
+    tip:'추가금을 요구받으면 이미 보낸 돈은 포기하고 더 보내지 마세요.' },
+  { id:'deposit_fee', sev:'warn', w:8, label:'예치금·보증금 요구',
+    keys:['예치금','보증금','담보금'],
+    why:'거래 전 예치금을 받는 정상 중고거래는 없습니다.',
+    tip:'예치금을 요구하면 거래를 중단하세요.' },
+  { id:'phone_num', sev:'warn', w:6, label:'판매글에 전화번호 노출',
+    keys:[], rx:[/01[016789]\d{7,8}/],
+    why:'판매글에 번호를 먼저 남기는 방식은 플랫폼 신고·차단을 피해 반복 사기를 치기 위한 수법입니다.',
+    tip:'플랫폼 채팅으로만 대화하고, 번호로 온 문자에 링크가 있으면 열지 마세요.' },
+  { id:'trust_me', sev:'warn', w:6, label:'"사기 아니다"를 강조',
+    keys:['사기아니','사기아님','믿어주','먼저믿','양심','절대사기'],
+    why:'먼저 신뢰를 요구하는 판매자일수록 확인 절차를 피하려 합니다.',
+    tip:'말이 아니라 확인(직거래·안전결제·시리얼)으로 판단하세요.' },
+  { id:'family', sev:'warn', w:6, label:'가족 명의 대리 판매',
+    keys:['엄마명의','아버지명의','부모님명의','가족명의','남편명의','아내명의'],
+    why:'계좌·명의가 판매자와 다르면 사고 시 추적이 어려워집니다.',
+    tip:'입금 계좌 예금주가 판매자와 같은지 반드시 확인하세요.' },
+  { id:'hurry_pay', sev:'warn', w:9, label:'즉시 입금 압박',
+    keys:['즉시입금','바로입금','지금입금','오늘입금','입금해야'],
+    why:'다른 구매자와 경쟁시키며 즉시 입금을 요구하면 판단할 시간을 빼앗깁니다.',
+    tip:'입금 전 10분만 시간을 두고 다시 판독해 보세요.' },
+  { id:'open_chat', sev:'danger', w:12, label:'오픈채팅방 링크',
+    keys:['open.kakao','오픈채팅방','오픈카톡방'],
+    why:'오픈채팅방은 익명 개설이 가능해 사기 후 계정을 폐쇄하면 추적이 어렵습니다.',
+    tip:'오픈채팅 링크로 들어가지 말고 플랫폼 채팅을 유지하세요.' },
+  { id:'overseas', sev:'warn', w:7, label:'해외 체류·대리 수령',
+    keys:['해외에있','외국에있','대리수령','친구가받','지인이받'],
+    why:'수령인과 판매자가 다르면 분쟁 시 책임 소재가 흐려집니다.',
+    tip:'본인 확인이 되는 거래만 진행하세요.' },
+  { id:'no_claim', sev:'warn', w:6, label:'수령 후 책임 회피',
+    keys:['수령후책임','택배파손책임','파손책임없','이후책임없'],
+    why:'파손·하자 책임을 미리 넘기는 문구는 문제가 있는 물건일 때 자주 나옵니다.',
+    tip:'개봉 영상(언박싱)을 남기고, 플랫폼 안전결제로 결제하세요.' },
+  { id:'won_price_bait', sev:'warn', w:8, label:'1원·나눔 표시로 유인',
+    keys:['1원','1000원에드려','나눔합니다','무료나눔'],
+    why:'실제 판매가가 아닌 낮은 금액으로 노출해 문의를 끌어들이는 방식은 사기·장물 유통에서 흔합니다.',
+    tip:'표시 가격과 실제 요구 금액이 다르면 그 자체로 위험 신호입니다.' }
+];
+
+/* ---------- 긍정(통과) 신호 ---------- */
+var GOODS = [
+  { id:'ok_direct', label:'직거래 가능하다고 밝힘', keys:['직거래가능','직거래합니다','직거래로','직거래환영','직거래해요'], w:8 },
+  { id:'ok_safe', label:'플랫폼 안전결제를 언급', keys:['안전결제로','당근페이','번개페이','안전결제가능','안전결제합니다'], w:8 },
+  { id:'ok_receipt', label:'영수증·구매내역 있음', keys:['영수증있','구매내역있','영수증첨부','결제내역있'], w:6 },
+  { id:'ok_serial', label:'시리얼·IMEI 확인 가능', keys:['시리얼있','일련번호있','IMEI확인','시리얼확인'], w:6 },
+  { id:'ok_warranty', label:'AS·보증 기간 남음', keys:['AS가능','보증기간남','무상AS','애플케어'], w:5 },
+  { id:'ok_battery', label:'배터리 성능을 수치로 표기', keys:['배터리성능','배터리효율','배터리100','배터리90'], w:5 },
+  { id:'ok_unsealed', label:'미개봉·풀박스', keys:['미개봉','풀박','풀박스','새제품'], w:4 }
+];
+
+/* ---------- 카테고리별 정품·상태 체크 포인트 ---------- */
+var CHECKPOINTS = {
+  device: [
+    '설정 > 일반 > 정보에서 모델명·시리얼을 확인하고, 박스·기기·설정의 시리얼이 모두 같은지 대조하세요.',
+    '애플은 checkcoverage.apple.com에서 시리얼을 조회해 활성화 잠금(나의 찾기)이 해제됐는지 확인하세요.',
+    '배터리 성능(설정 > 배터리 > 배터리 성능 상태)이 80% 미만이면 교체 비용만 10만원 안팎입니다.',
+    '통신사 개통 이력·할부 잔금이 없는 기기인지 확인하세요. 할부 잔금이 남으면 이후 잠길 수 있습니다.',
+    '분실·도난 신고된 기기인지 lost112와 통신사 조회로 확인하세요.',
+    '현장에서 액정 얼룩·터치 불량, 카메라 렌즈, 스피커, 충전 단자, 진동을 직접 테스트하세요.',
+    '게임기(스위치·PS5)는 계정 로그인 해제, 패드·독·케이블 구성품, 팬 소음을 확인하세요.'
+  ],
+  luxury: [
+    '보증카드·영수증·더스트백·박스 구성품을 사진으로 받으세요. 구성품 유무가 시세의 20~30%를 좌우합니다.',
+    '각인 위치와 로고 폰트, 스티치 간격, 안감 코드를 확대 사진으로 확인하세요.',
+    '가죽 냄새·질감, 모서리 마모, 손잡이 변색, 스트랩 교체 흔적을 확인하세요.',
+    '시리얼·칩 인증(샤넬·디올 등) 여부를 확인하고, 인증이 안 되면 가품으로 보세요.',
+    '가능하면 전문 감정(구구스·트렌비 등) 후 결제하는 조건으로 거래하세요.',
+    '정가 대비 30% 이상 싼 명품은 가품·도난품일 가능성을 먼저 의심하세요.'
+  ],
+  fashion: [
+    '정품 택·라벨·세탁표·홀로그램 스티커를 확인하고, 택이 잘린 제품은 값을 낮춰 판단하세요.',
+    '밑창 마모·오염·냄새와 실착 횟수를 사진으로 확인하세요.',
+    '사이즈는 브랜드별로 달라 실측(발길이·품)을 받아 비교하세요.',
+    '한정판 스니커즈는 정품 검수 이력(플랫폼 검수 태그)이 있는지 확인하세요.',
+    '패딩·아우터는 충전재 뭉침, 지퍼·단추, 안감 오염을 확인하세요.',
+    '리셀 시세는 거래 플랫폼의 최근 체결가로 다시 확인하세요.'
+  ],
+  watch: [
+    '보증서(카드) 발급 연도·시리얼과 케이스 각인이 일치하는지 확인하세요.',
+    '용두 조작, 초침 이동, 무브먼트 소리를 직접 확인하세요.',
+    '폴리싱(광택) 이력이 있으면 감가 요인입니다. 케이스 모서리가 뭉개졌는지 보세요.',
+    '고가 시계는 반드시 정식 감정 후 결제하세요. 감정서 없는 롤렉스는 사지 않는 게 맞습니다.',
+    '카메라는 셔터수, 먼지·곰팡이, AF·조리개 동작, 렌즈 구성품을 확인하세요.',
+    '침수 이력·수리 이력은 판매자가 말하지 않으면 알기 어렵습니다. 시리얼 조회로 정식 수리 이력을 확인하세요.'
+  ]
+};
+
+/* ---------- 카테고리별 판매자 확인 질문 ---------- */
+var QUESTIONS = {
+  device: [
+    '오늘 날짜와 메모를 함께 놓고 실물 사진(전면·후면·모서리·액정 켜진 화면)을 찍어 보내주실 수 있나요?',
+    '설정 > 일반 > 정보 화면 캡처(모델명·시리얼)와 배터리 성능 상태, 통신사·할부 잔금 여부를 알려주세요.',
+    '직거래로 만나 기기 확인 후 현장에서 결제하고 싶습니다. 가능하신 시간과 장소를 알려주세요.'
+  ],
+  luxury: [
+    '보증카드·영수증·더스트백·박스 사진과 함께, 각인·시리얼 부분 확대 사진을 보내주실 수 있나요?',
+    '정품 감정은 어디서 받으셨나요? 감정서가 없다면 전문 감정 후 결제하는 조건으로 거래 가능할까요?',
+    '직거래로 실물 확인 후 결제하고 싶습니다. 가능한 시간과 장소를 알려주세요.'
+  ],
+  fashion: [
+    '정품 택·라벨·세탁표 사진과 밑창·오염 부위 확대 사진을 보내주실 수 있나요?',
+    '실착 횟수와 실측 사이즈(발길이·품)를 알려주시고, 구매처와 구매 시기도 함께 알려주세요.',
+    '직거래로 실물 확인 후 결제하고 싶습니다. 가능한 시간과 장소를 알려주세요.'
+  ],
+  watch: [
+    '보증서(카드)와 시리얼 각인 사진, 케이스 측면·모서리 확대 사진을 보내주실 수 있나요?',
+    '폴리싱 이력과 정식 수리 이력이 있는지, 최근 오버홀 시점을 알려주세요.',
+    '정식 감정 후 결제하는 조건으로 직거래 가능할까요? 가능한 시간과 장소를 알려주세요.'
+  ]
+};
+
+/* ---------- 샘플 ---------- */
+var SAMPLE1 = '아이폰 16 프로 맥스 256GB 내츄럴 티타늄 팝니다.\n'
+  + '급하게 돈 쓸 일이 생겨서 반값에 넘깁니다. 55만원이요.\n'
+  + '연락은 카톡으로 주세요. 카톡 아이디 알려드릴게요.\n'
+  + '안전결제 링크 보내드리면 거기서 결제하시면 됩니다. 네이버 안전결제 링크예요.\n'
+  + '직거래는 어렵고 반값택배로 보내드려요. 선입금 주시면 바로 발송합니다.\n'
+  + '영수증은 없고 선물받은 거라 박스도 없어요. 계좌이체만 받습니다.\n'
+  + '환불 불가입니다. 사기 아닙니다 믿어주세요.';
+
+var SAMPLE2 = '샤넬 클래식 플랩백 미디엄 블랙 캐비어 팝니다.\n'
+  + '350만원에 급처합니다. 오늘만 이 가격이에요.\n'
+  + '지인에게 선물받았는데 저한테 안 어울려서 내놓아요.\n'
+  + '영수증이랑 보증서는 없습니다. 정품 감정은 따로 안 받았고요.\n'
+  + '카톡 오픈채팅으로 오세요. 오픈채팅방 링크 보내드립니다.\n'
+  + '지방 출장 중이라 직거래 안 되고 택배로만 보내드려요.\n'
+  + '입금 먼저 해주시면 바로 발송합니다. 계좌이체만 받아요.\n'
+  + '환불 불가, 사기 아님니다.';
+
+/* ---------- DOM ---------- */
+var elText = $('docText');
+var elPrice = $('priceInput');
+var elScanBtn = $('scanBtn');
+var elResult = $('resultSection');
+var elSummaryCard = $('summaryCard');
+var elTraffic = $('traffic');
+var elSummaryTitle = $('summaryTitle');
+var elThreeLines = $('threeLines');
+var elChips = $('chips');
+var elGaugeVal = $('gaugeVal');
+var elGaugeMark = $('gaugeMark');
+var elPbar = $('pbar');
+var elPbarRange = $('pbarRange');
+var elPbarAsk = $('pbarAsk');
+var elPbarAskBar = $('pbarAskBar');
+var elDetailInner = $('detailInner');
+var elDetailLocked = $('detailLocked');
+var elLockBadge = $('lockBadge');
+var elUploadBox = $('uploadBox');
+var elFileInput = $('fileInput');
+var elOcrBox = $('ocrBox');
+var elOcrPreview = $('ocrPreview');
+var elOcrStatus = $('ocrStatus');
+var elOcrTitle = $('ocrTitle');
+var elOcrBar = $('ocrBar');
+var elOcrBarWrap = $('ocrBarWrap');
+var elPayModal = $('payModal');
+var elToast = $('toast');
+var elCatHint = $('catHint');
+var elCatBtns = Array.prototype.slice.call(document.querySelectorAll('.cat-btn'));
+
+var state = { cat:'device', result:null, unlocked:false, ocrActive:false, previewUrl:null, questions:[] };
+
+/* ---------- 유틸 ---------- */
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function won(n){
+  if(n == null || isNaN(n)) return '-';
+  return Math.round(n).toLocaleString('ko-KR') + '원';
+}
+function man(n){
+  if(n == null || isNaN(n)) return '-';
+  var m = n / 10000;
+  var s = (Math.round(m * 10) / 10);
+  if(s >= 10000) return Math.round(n / 10000).toLocaleString('ko-KR') + '만원';
+  return (Number.isInteger(s) ? s : s.toFixed(1)) + '만원';
+}
+function bbox(clamp){ return clamp; }
+
+/* ---------- 시세 매칭 ---------- */
+function matchItem(cat, text){
+  var t = compact(text);
+  var best = null, bestScore = 0;
+  var bestAny = null, bestAnyScore = 0;
+  for(var i = 0; i < DB.length; i++){
+    var it = DB[i], sc = 0, hit = '';
+    for(var k = 0; k < it.keys.length; k++){
+      var key = it.keys[k];
+      if(key && t.indexOf(key) >= 0 && key.length > hit.length) { sc += key.length; hit = key; }
+    }
+    if(sc <= 0) continue;
+    if(sc > bestAnyScore){ bestAnyScore = sc; bestAny = it; }
+    if(it.cat === cat && sc > bestScore){ bestScore = sc; best = it; }
+  }
+  if(best) return { item:best, cross:false };
+  if(bestAny) return { item:bestAny, cross:true };
+  return { item:null, cross:false };
+}
+
+/* ---------- 판매가 파싱 ---------- */
+function parsePrice(raw){
+  if(!raw) return null;
+  var t = String(raw).replace(/\s/g,'');
+  var m = t.match(/([\d,\.]+)\s*억\s*([\d,\.]+)?\s*만?/);
+  var n = null;
+  if(/억/.test(t)){
+    var em = t.match(/([\d,\.]+)억(?:([\d,\.]+)만?)?/);
+    if(em){
+      var eok = parseFloat(em[1].replace(/,/g,'')) || 0;
+      var manv = em[2] ? (parseFloat(em[2].replace(/,/g,'')) || 0) : 0;
+      n = (eok * 100000000) + (manv * 10000);
+      return n;
+    }
+  }
+  var mm = t.match(/([\d,\.]+)\s*만원?/);
+  if(mm){
+    var v = parseFloat(mm[1].replace(/,/g,''));
+    if(!isNaN(v)) return Math.round(v * 10000);
+  }
+  var mm2 = t.match(/\d[\d,]{2,}\s*원?/);
+  if(mm2){
+    var v2 = parseFloat(mm2[0].replace(/[^\d]/g,''));
+    if(!isNaN(v2) && v2 >= 1000) return v2;
+  }
+  if(m){ /* noop */ }
+  return null;
+}
+
+/* ---------- 규칙 매칭 (공백 무시 + 정규식) ---------- */
+function findMatches(text){
+  var t = compact(text);
+  var matched = [];
+  for(var i = 0; i < RULES.length; i++){
+    var r = RULES[i], hits = [];
+    for(var k = 0; k < (r.keys || []).length; k++){
+      var key = compact(r.keys[k]);
+      if(key && t.indexOf(key) >= 0) hits.push(r.keys[k]);
+    }
+    if((!hits.length) && r.rx){
+      for(var x = 0; x < r.rx.length; x++){
+        if(r.rx[x].test(t)) { hits.push('정규식 일치'); break; }
+      }
+    }
+    if(hits.length){
+      matched.push({ rule:r, hits:hits, quote:snippetFor(text, hits[0], r) });
+    }
+  }
+  return matched;
+}
+function snippetFor(text, hit, rule){
+  var clean = String(text).replace(/\s+/g,' ');
+  var h = String(hit).replace(/\s+/g,'');
+  var flat = clean.replace(/\s/g,'');
+  var idx = flat.indexOf(h);
+  if(idx < 0) {
+    if(rule && rule.rx && rule.rx.length && rule.rx[0].test(flat)){
+      var m = flat.match(rule.rx[0]);
+      if(m) idx = flat.indexOf(m[0]);
+    }
+  }
+  if(idx < 0) return '';
+  // flat index → clean index
+  var ci = 0, fi = 0;
+  while(ci < clean.length && fi < idx){ if(/\s/.test(clean.charAt(ci))) ci++; else { ci++; fi++; } }
+  var from = Math.max(0, ci - 26), to = Math.min(clean.length, ci + h.length + 26);
+  var s = clean.slice(from, to).trim();
+  return (from > 0 ? '… ' : '') + s + (to < clean.length ? ' …' : '');
+}
+function findGoods(text){
+  var t = compact(text), out = [];
+  for(var i = 0; i < GOODS.length; i++){
+    var g = GOODS[i];
+    for(var k = 0; k < g.keys.length; k++){
+      if(t.indexOf(compact(g.keys[k])) >= 0){ out.push(g); break; }
+    }
+  }
+  return out;
+}
+
+/* ---------- 분석 ---------- */
+function analyze(cat, raw, priceRaw){
+  var text = String(raw || '');
+  var found = findMatches(text);
+  var goods = findGoods(text);
+  var m = matchItem(cat, text);
+  var item = m.item;
+
+  var price = parsePrice(priceRaw);
+  var priceFromText = false;
+  if(!price){
+    price = parsePrice(text);
+    if(price) priceFromText = true;
+  }
+
+  var dangerCount = 0, warnCount = 0;
+  var rawScore = 0;
+  found.forEach(function(f){
+    if(f.rule.sev === 'danger'){ dangerCount++; rawScore += f.rule.w; }
+    else { warnCount++; rawScore += f.rule.w * 0.65; }
+  });
+  var goodScore = goods.reduce(function(s, g){ return s + g.w; }, 0);
+  var textScore = Math.max(0, Math.min(100, Math.round(rawScore - goodScore * 0.5)));
+
+  /* 시세 판정 */
+  var priceSig = null;
+  if(item && price){
+    var mid = (item.min + item.max) / 2;
+    var ratio = price / mid;
+    var sig = { item:item, min:item.min, max:item.max, mid:mid, price:price, ratio:ratio, level:'ok', text:'', gap:0, cross:m.cross };
+    if(price < item.min * 0.55){
+      sig.level = 'danger'; sig.gap = Math.round((1 - ratio) * 100);
+      sig.text = '시세의 ' + Math.round(ratio * 100) + '% 수준 — 반값 이하 급매는 사기 전형';
+    } else if(price < item.min * 0.8){
+      sig.level = 'warn'; sig.gap = Math.round((1 - ratio) * 100);
+      sig.text = '시세보다 ' + sig.gap + '% 낮음 — 상태·구성품을 먼저 확인하세요';
+    } else if(price <= item.max * 1.05){
+      sig.level = 'ok'; sig.gap = 0;
+      sig.text = '시세 범위 안 — 가격 자체는 정상 범위';
+    } else {
+      sig.level = 'warn'; sig.gap = Math.round((price / mid - 1) * 100);
+      sig.text = '시세보다 ' + sig.gap + '% 비쌈 — 협상 근거로 쓰세요';
+    }
+    priceSig = sig;
+  }
+
+  var score = textScore;
+  if(priceSig && priceSig.level === 'danger') score = Math.min(100, score + 20);
+  if(priceSig && priceSig.level === 'warn') score = Math.min(100, score + 6);
+
+  var level;
+  if(score >= 55 || dangerCount >= 3) level = 'red';
+  else if(score >= 25 || dangerCount >= 1 || warnCount >= 2 || (priceSig && priceSig.level === 'danger')) level = 'yellow';
+  else level = 'green';
+  if(priceSig && priceSig.level === 'danger' && dangerCount >= 1) level = 'red';
+
+  /* 3줄 */
+  var lines = [];
+  var topDanger = found.filter(function(f){ return f.rule.sev === 'danger'; });
+  if(dangerCount > 0){
+    lines.push({ e:'🔴', text:'사기 위험 신호 ' + (dangerCount + warnCount) + '개 — ' + topDanger.slice(0,3).map(function(f){ return f.rule.label; }).join(', ') + (topDanger.length > 3 ? ' 등' : '') });
+  } else if(warnCount > 0){
+    lines.push({ e:'🟡', text:'주의 신호 ' + warnCount + '개 — 확정 사기 패턴은 없지만 확인이 필요해요' });
+  } else {
+    lines.push({ e:'🟢', text:'사기 패턴 0건 — 대화 유도·선입금·외부 링크 신호가 없어요' });
+  }
+
+  if(priceSig){
+    lines.push({ e: priceSig.level === 'danger' ? '🔴' : (priceSig.level === 'warn' ? '🟡' : '🟢'),
+      text:'적정 시세 ' + man(priceSig.min) + '~' + man(priceSig.max) + ' · 판매가 ' + man(priceSig.price) + ' — ' + priceSig.text });
+  } else if(item && !price){
+    lines.push({ e:'🟡', text:'시세 ' + man(item.min) + '~' + man(item.max) + ' — 판매가를 입력하면 괴리율을 계산해요' });
+  } else if(price && !item){
+    lines.push({ e:'🟡', text:'판매가 ' + man(price) + ' — 품목을 특정하지 못해 시세 비교는 못 했어요' });
+  } else {
+    lines.push({ e:'🟡', text:'품목·판매가를 알 수 없어 시세 비교를 건너뛰었어요' });
+  }
+
+  var verdict;
+  if(level === 'red'){
+    verdict = { e:'⛔', text:'결제하지 마세요 — 지금 보이는 신호는 사기 판매글의 전형입니다' };
+  } else if(level === 'yellow'){
+    verdict = { e:'⚠️', text:'확인 후 거래하세요 — 직거래·안전결제·실물 확인 없이는 결제 금지' };
+  } else {
+    verdict = { e:'✅', text:'거래 가능 — 직거래 + 안전결제로 진행하면 안전해요' };
+  }
+  lines.push(verdict);
+
+  var title = level === 'red' ? '사기 위험 높음' : (level === 'yellow' ? '주의가 필요해요' : '거래 양호');
+
+  /* 질문 3개 */
+  var qs = QUESTIONS[cat].slice(0);
+  var hasKakao = found.some(function(f){ return f.rule.id === 'kakao' || f.rule.id === 'telegram' || f.rule.id === 'open_chat'; });
+  if(hasKakao){
+    qs.unshift('거래는 판매 플랫폼 채팅으로만 진행하고 싶습니다. 여기서 대화 이어가도 될까요?');
+    qs = qs.slice(0, 3);
+  }
+
+  return {
+    cat:cat, level:level, title:title, lines:lines, score:score,
+    found:found, goods:goods, dangerCount:dangerCount, warnCount:warnCount,
+    priceSig:priceSig, item:item, price:price, priceFromText:priceFromText,
+    crossCat: m.cross, questions:qs
+  };
+}
+
+/* ---------- 렌더 ---------- */
+function renderResult(res){
+  elResult.hidden = false;
+  elSummaryCard.setAttribute('data-level', res.level);
+  elTraffic.setAttribute('data-on', res.level);
+  elSummaryTitle.textContent = res.title;
+  elThreeLines.innerHTML = res.lines.map(function(l){
+    return '<li><span class="e">' + l.e + '</span><span>' + esc(l.text) + '</span></li>';
+  }).join('');
+
+  elGaugeVal.textContent = res.score + '점';
+  elGaugeMark.style.left = Math.max(0, Math.min(100, res.score)) + '%';
+
+  if(res.priceSig){
+    var p = res.priceSig;
+    elPbar.hidden = false;
+    elPbarRange.textContent = '내장 시세 ' + man(p.min) + '~' + man(p.max);
+    elPbarAsk.textContent = '판매가 ' + man(p.price) + (p.ratio < 1 ? ' (' + Math.round(p.ratio * 100) + '%)' : '');
+    var w = Math.max(4, Math.min(100, p.ratio * 100));
+    elPbarAskBar.style.width = w + '%';
+    elPbarAskBar.className = 'ask ' + (p.level === 'ok' ? 'ok' : (p.level === 'warn' ? 'warn' : ''));
+  } else {
+    elPbar.hidden = true;
+  }
+
+  var chips = '';
+  chips += '<span class="chip red">🔴 위험 ' + res.dangerCount + '건</span>';
+  chips += '<span class="chip amber">🟡 주의 ' + res.warnCount + '건</span>';
+  chips += '<span class="chip green">🟢 통과 ' + res.goods.length + '건</span>';
+  if(res.priceSig) chips += '<span class="chip ' + (res.priceSig.level === 'ok' ? 'green' : (res.priceSig.level === 'warn' ? 'amber' : 'red')) + '">💰 시세 괴리 ' + (res.priceSig.gap > 0 ? (res.priceSig.ratio < 1 ? '-' : '+') + res.priceSig.gap + '%' : '정상') + '</span>';
+  if(res.crossCat) chips += '<span class="chip gray">카테고리 불일치</span>';
+  elChips.innerHTML = chips;
+
+  renderDetail(res);
+
+  state.unlocked = false;
+  elDetailLocked.classList.add('locked');
+  elLockBadge.textContent = '🔒 잠금';
+  elLockBadge.classList.remove('open');
+  state.questions = res.questions;
+}
+
+function renderDetail(res){
+  var html = '';
+
+  /* 1. 상세 사기 근거 */
+  html += '<div><div class="sec-title"><span>① 상세 사기 근거</span><span style="font-weight:700;color:#94A3B8;font-size:11.5px">입력 문장에서 잡힌 지점</span></div>';
+  if(res.found.length){
+    var sorted = res.found.slice(0).sort(function(a,b){ return (a.rule.sev === 'danger' ? 0 : 1) - (b.rule.sev === 'danger' ? 0 : 1); });
+    sorted.forEach(function(f){
+      html += '<div class="finding sev-' + (f.rule.sev === 'danger' ? 'danger' : 'warn') + '">';
+      html += '<div class="finding-head"><span class="sev-tag ' + (f.rule.sev === 'danger' ? 'danger' : 'warn') + '">' + (f.rule.sev === 'danger' ? '위험' : '주의') + '</span><h4>' + esc(f.rule.label) + '</h4></div>';
+      if(f.quote) html += '<blockquote class="quote">' + esc(f.quote) + '</blockquote>';
+      html += '<div class="frow"><b>왜 위험한가</b><p>' + esc(f.rule.why) + '</p></div>';
+      html += '<div class="frow"><b>이렇게 하세요</b><p>' + esc(f.rule.tip) + '</p></div>';
+      html += '</div>';
+    });
+  } else {
+    html += '<div class="pass-item"><span>🟢</span><span>입력한 글에서 알려진 사기 패턴이 발견되지 않았습니다. 다만 판매자의 말만으로 안전이 보장되지는 않으니 아래 체크리스트를 확인하세요.</span></div>';
+  }
+  html += '</div>';
+
+  /* 2. 적정 시세 근거 */
+  html += '<div><div class="sec-title"><span>② 적정 시세 계산</span></div>';
+  if(res.priceSig){
+    var p = res.priceSig;
+    html += '<div class="finding">';
+    html += '<div class="finding-head"><span class="sev-tag ' + (p.level === 'ok' ? 'warn' : 'danger') + '" style="' + (p.level === 'ok' ? 'background:#15803D' : '') + '">' + (p.level === 'ok' ? '정상범위' : (p.level === 'warn' ? '주의' : '위험')) + '</span><h4>' + esc(p.item.name) + '</h4></div>';
+    html += '<div class="frow"><b>내장 시세 범위</b><p>' + won(p.min) + ' ~ ' + won(p.max) + ' (중간값 ' + won(p.mid) + ')</p></div>';
+    html += '<div class="frow"><b>판매가</b><p>' + won(p.price) + ' · 시세 중간값의 ' + Math.round(p.ratio * 100) + '%' + (res.priceFromText ? ' (판매글에서 읽음)' : '') + '</p></div>';
+    html += '<div class="frow"><b>판단</b><p>' + esc(p.text) + '. ' + (p.level === 'danger' ? '정상 거래라면 이 가격에 나올 이유가 없습니다. 물건이 없거나, 가품·도난품이거나, 선입금만 받고 사라지려는 경우가 대부분입니다.' : (p.level === 'warn' ? '구성품 누락·상태 하자·가품 가능성을 열어 두고 확인하세요.' : '가격만 보면 정상 범위입니다. 나머지 사기 신호를 함께 보세요.')) + '</p></div>';
+    if(res.crossCat) html += '<span class="missing">선택한 카테고리와 다른 품목으로 인식됐어요. 카테고리를 바꿔 다시 판독해 보세요.</span>';
+    html += '</div>';
+  } else if(res.item){
+    html += '<div class="finding"><div class="finding-head"><h4>' + esc(res.item.name) + '</h4></div><div class="frow"><b>내장 시세 범위</b><p>' + won(res.item.min) + ' ~ ' + won(res.item.max) + '</p></div><div class="frow"><b>판단</b><p>판매가를 입력하면 이 범위와 비교해 괴리율을 계산해 드려요.</p></div></div>';
+  } else {
+    html += '<div class="finding"><div class="finding-head"><h4>품목을 특정하지 못했어요</h4></div><div class="frow"><b>이렇게 하세요</b><p>모델명을 정확히 넣어 주세요. 예: "아이폰 16 프로 256GB", "샤넬 클래식 플랩백 미디엄", "나이키 덩크 로우 판다". 내장 시세표는 대표 품목 60종을 담고 있습니다.</p></div></div>';
+  }
+  html += '</div>';
+
+  /* 3. 정품·상태 체크 포인트 */
+  html += '<div><div class="sec-title"><span>③ ' + CATS[res.cat].label + ' 정품·상태 체크 포인트</span></div><ul class="check-list">';
+  CHECKPOINTS[res.cat].forEach(function(c){
+    html += '<li><span>✓</span><span>' + esc(c) + '</span></li>';
+  });
+  html += '</ul></div>';
+
+  /* 4. 판매자 질문 3개 */
+  html += '<div><div class="sec-title"><span>④ 판매자에게 보낼 확인 질문 3개</span><button class="btn outline small copy-btn" type="button" data-copy="all">3개 한 번에 복사</button></div>';
+  res.questions.forEach(function(q, i){
+    html += '<div class="q-item"><div class="q-num">' + (i + 1) + '</div><p>' + esc(q) + '</p><button class="copy-btn" type="button" data-copy="' + i + '">복사</button></div>';
+  });
+  html += '<div class="copy-card"><p style="font-size:12.5px;color:#475569">보낼 때 이 한 줄을 함께 붙이면 좋아요.<br>“결제는 거래 앱 안전결제로만 진행하겠습니다. 링크로 받은 결제창에는 카드·계좌 정보를 입력하지 않습니다.”</p></div>';
+  html += '</div>';
+
+  /* 5. 통과 신호 */
+  if(res.goods.length){
+    html += '<div><div class="sec-title"><span>⑤ 확인된 긍정 신호</span></div><div class="pass-list">';
+    res.goods.forEach(function(g){
+      html += '<div class="pass-item"><span>🟢</span><span>' + esc(g.label) + '</span></div>';
+    });
+    html += '</div></div>';
+  }
+
+  /* 6. 공식 조회 */
+  html += '<div><div class="sec-title"><span>⑥ 결제 전 공식 조회</span></div><div class="link-list">';
+  html += '<a class="link-item" href="https://www.thecheat.co.kr" target="_blank" rel="noopener noreferrer"><span>🕵️</span> 더치트 사기 이력</a>';
+  html += '<a class="link-item" href="https://ecrm.police.go.kr" target="_blank" rel="noopener noreferrer"><span>🚓</span> 경찰청 신고</a>';
+  html += '<a class="link-item" href="https://accounts.kfb.or.kr" target="_blank" rel="noopener noreferrer"><span>🏦</span> 계좌 조회</a>';
+  html += '<a class="link-item" href="https://www.lost112.go.kr" target="_blank" rel="noopener noreferrer"><span>📵</span> 분실·도난 조회</a>';
+  html += '</div></div>';
+
+  html += '<p class="disclaimer">이 리포트는 입력한 글을 일반적인 중고거래 사기 패턴 규칙으로 점검하고, 내장 참고 시세(2026년 12월 기준 추정)와 비교한 결과입니다. 실제 거래 시세·정품 여부를 보증하지 않으며, 고가 거래는 전문 감정과 직거래 확인을 권장합니다.</p>';
+
+  elDetailInner.innerHTML = html;
+}
+
+function runAnalysis(scroll){
+  var text = elText.value || '';
+  if(text.replace(/\s/g, '').length < 6){
+    toast('판매글 내용을 입력하거나 샘플·사진을 불러와 주세요.');
+    elText.focus();
+    return;
+  }
+  state.result = analyze(state.cat, text, elPrice.value);
+  if(state.result.priceFromText && !elPrice.value){
+    elPrice.value = String(state.result.price);
+    toast('판매글에서 ' + man(state.result.price) + '을 읽었어요.');
+  }
+  renderResult(state.result);
+  if(scroll !== false){
+    setTimeout(function(){ elResult.scrollIntoView({ behavior:'smooth', block:'start' }); }, 60);
+  }
+}
+
+function unlockDetail(){
+  state.unlocked = true;
+  elDetailLocked.classList.remove('locked');
+  elLockBadge.textContent = '🔓 테스트 기간 무료 열람 중';
+  elLockBadge.classList.add('open');
+}
+function openModal(){
+  if(PAY_URL){ window.open(PAY_URL, '_blank', 'noopener'); return; }
+  elPayModal.hidden = false;
+}
+function closeModal(){ elPayModal.hidden = true; }
+
+function toast(msg){
+  elToast.textContent = msg;
+  elToast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ elToast.classList.remove('show'); }, 2600);
+}
+
+function setCat(cat){
+  state.cat = cat;
+  elCatBtns.forEach(function(b){
+    var on = b.getAttribute('data-cat') === cat;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  elCatHint.textContent = CATS[cat].hint;
+}
+
+/* ---------- 이벤트 ---------- */
+elCatBtns.forEach(function(b){
+  b.addEventListener('click', function(){
+    var next = b.getAttribute('data-cat');
+    if(next === state.cat) return;
+    setCat(next);
+    elResult.hidden = true;
+    state.result = null;
+  });
+});
+
+elScanBtn.addEventListener('click', function(){ runAnalysis(true); });
+
+$('clearBtn').addEventListener('click', function(){
+  elText.value = '';
+  elPrice.value = '';
+  elResult.hidden = true;
+  state.result = null;
+  elOcrBox.hidden = true;
+  elOcrBarWrap.classList.remove('err');
+  elText.focus();
+});
+
+$('againBtn').addEventListener('click', function(){
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(function(){ elText.focus(); }, 350);
+});
+
+Array.prototype.forEach.call(document.querySelectorAll('.sample-btn'), function(btn){
+  btn.addEventListener('click', function(){
+    var which = btn.getAttribute('data-sample');
+    setCat(which === '1' ? 'device' : 'luxury');
+    elText.value = which === '1' ? SAMPLE1 : SAMPLE2;
+    elPrice.value = which === '1' ? '550000' : '3500000';
+    elOcrBox.hidden = true;
+    runAnalysis(true);
+  });
+});
+
+$('unlockBtn').addEventListener('click', openModal);
+$('modalFreeBtn').addEventListener('click', function(){
+  unlockDetail();
+  closeModal();
+  toast('테스트 기간 무료로 전체 리포트를 열었어요.');
+});
+$('modalCloseBtn').addEventListener('click', closeModal);
+elPayModal.addEventListener('click', function(e){ if(e.target === elPayModal) closeModal(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !elPayModal.hidden) closeModal(); });
+
+elDetailInner.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('.copy-btn') : null;
+  if(!btn) return;
+  var key = btn.getAttribute('data-copy');
+  var text = '';
+  if(key === 'all') text = state.questions.map(function(q, i){ return (i + 1) + '. ' + q; }).join('\n');
+  else text = state.questions[parseInt(key, 10)] || '';
+  if(!text) return;
+  copyText(text).then(function(ok){
+    toast(ok ? '복사됐어요. 판매자에게 붙여넣기 해보세요.' : '복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.');
+  });
+});
+
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return fallbackCopy(text); });
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch(e){ return false; }
+}
+
+/* =========================================================
+   사진 → 한국어 OCR (Tesseract.js CDN, 브라우저 안에서 처리)
+   ========================================================= */
+var TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+var tesseractLoading = null;
+var ocrWorkerPromise = null;
+
+function loadTesseract(){
+  if(window.Tesseract) return Promise.resolve();
+  if(!tesseractLoading){
+    tesseractLoading = new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      s.src = TESSERACT_URL; s.async = true;
+      s.onload = function(){ resolve(); };
+      s.onerror = function(){ tesseractLoading = null; reject(new Error('OCR 엔진 스크립트를 불러오지 못했어요')); };
+      document.head.appendChild(s);
+    });
+  }
+  return tesseractLoading;
+}
+
+function setOcrProgress(pct, status, title, isErr){
+  elOcrBar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  if(status) elOcrStatus.textContent = status;
+  if(title) elOcrTitle.textContent = title;
+  elOcrBarWrap.classList.toggle('err', !!isErr);
+}
+
+function onOcrLog(m){
+  if(!state.ocrActive || !m) return;
+  if(m.status === 'recognizing text'){
+    var p = typeof m.progress === 'number' ? m.progress : 0;
+    setOcrProgress(45 + Math.round(p * 50), '글자를 읽는 중… ' + Math.round(p * 100) + '%');
+  } else if(typeof m.progress === 'number' && m.progress > 0){
+    setOcrProgress(10 + Math.round(m.progress * 30), '한국어 OCR 엔진 준비 중… ' + Math.round(m.progress * 100) + '%');
+  }
+}
+
+function getOcrWorker(){
+  return loadTesseract().then(function(){
+    if(!ocrWorkerPromise){
+      ocrWorkerPromise = window.Tesseract.createWorker('kor+eng', 1, { logger: onOcrLog }).catch(function(err){
+        ocrWorkerPromise = null; throw err;
+      });
+    }
+    return ocrWorkerPromise;
+  });
+}
+
+function prepareImage(file){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try {
+        var MAX = 2000;
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var scale = Math.min(1, MAX / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        URL.revokeObjectURL(url);
+        resolve(c);
+      } catch(err){ URL.revokeObjectURL(url); reject(err); }
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('이미지를 열 수 없어요')); };
+    img.src = url;
+  });
+}
+
+function handleFile(file){
+  if(!file) return;
+  if(file.type && file.type.indexOf('image/') !== 0){
+    toast('이미지 파일만 불러올 수 있어요.');
+    return;
+  }
+  if(state.previewUrl){ try { URL.revokeObjectURL(state.previewUrl); } catch(e){} }
+  state.previewUrl = URL.createObjectURL(file);
+  elOcrPreview.src = state.previewUrl;
+  elOcrBox.hidden = false;
+  elUploadBox.classList.add('busy');
+  state.ocrActive = true;
+  setOcrProgress(6, '사진을 준비하고 있어요…', '사진에서 글자를 읽고 있어요', false);
+
+  var preparedCanvas = null;
+  prepareImage(file).then(function(canvas){
+    preparedCanvas = canvas;
+    setOcrProgress(14, '한국어 OCR 엔진 불러오는 중… 첫 실행은 10~20초 걸려요', 'OCR 엔진 준비 중', false);
+    return getOcrWorker();
+  }).then(function(worker){
+    setOcrProgress(45, '글자를 읽는 중… 잠시만 기다려 주세요', '사진에서 글자를 읽고 있어요', false);
+    return worker.recognize(preparedCanvas);
+  }).then(function(out){
+    state.ocrActive = false;
+    elUploadBox.classList.remove('busy');
+    var text = ((out && out.data && out.data.text) || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    if(text.length < 8){
+      setOcrProgress(100, '글자를 거의 읽지 못했어요. 판매글이 화면에 꽉 차게 다시 찍거나, 아래에 직접 붙여넣어 주세요.', '인식 결과가 너무 짧아요', true);
+      if(text){ elText.value = text; toast('인식된 글자가 거의 없어요. 직접 수정해 주세요.'); }
+      return;
+    }
+    elText.value = text;
+    setOcrProgress(100, '글자를 읽었어요 (' + text.length + '자). 아래에서 틀린 글자를 고친 뒤 다시 판독하세요.', 'OCR 완료', false);
+    runAnalysis(true);
+    toast('사진에서 ' + text.length + '자를 읽었어요. 틀린 글자가 있으면 고쳐 주세요.');
+  }).catch(function(err){
+    state.ocrActive = false;
+    elUploadBox.classList.remove('busy');
+    setOcrProgress(100, 'OCR을 불러오지 못했어요(' + (err && err.message ? err.message : '네트워크 오류') + '). 인터넷 연결을 확인해 다시 시도하거나, 아래에 글자를 직접 붙여넣어 주세요.', '사진 인식 실패', true);
+  });
+}
+
+elFileInput.addEventListener('change', function(){
+  var f = elFileInput.files && elFileInput.files[0];
+  handleFile(f);
+  elFileInput.value = '';
+});
+
+/* ---------- 초기화 ---------- */
+setCat('device');
+elPrice.addEventListener('input', function(){
+  var digits = elPrice.value.replace(/[^\d]/g, '');
+  elPrice.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+});
+
+if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){ /* 오프라인 캐시 실패는 앱 동작에 영향 없음 */ });
+  });
+}
+</script>
+</body>
+</html>

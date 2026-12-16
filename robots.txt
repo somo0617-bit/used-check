@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://somo0617-bit.github.io/used-check/sitemap.xml
