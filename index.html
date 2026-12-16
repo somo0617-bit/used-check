@@ -342,7 +342,7 @@ footer.page-foot b{color:#64748B}
             <b>사기 근거·체크리스트·질문 3개가 잠겨 있어요</b>
             <p>왜 위험한지 문장별 근거, 정품·상태 확인 포인트, 판매자에게 그대로 보낼 확인 질문 3개를 한 번에 엽니다.</p>
             <button class="btn pay" id="unlockBtn" type="button">1,900원 정밀 판별 리포트 보기</button>
-            <small>지금은 테스트 기간이라 무료로 열려요 · 결제 정보 입력 없음</small>
+            <small>신청서 작성 후 입력하신 이메일로 입금·전달 안내를 보냅니다</small>
           </div>
         </div>
       </div>
@@ -369,26 +369,6 @@ footer.page-foot b{color:#64748B}
   </footer>
 </main>
 
-<div class="modal-backdrop" id="payModal" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
-    <div class="m-icon">🔓</div>
-    <h3 id="payTitle">정밀 판별 리포트</h3>
-    <div class="m-price"><b>1,900원</b><span>/ 1회 · 판매글 1건</span></div>
-    <p>잠긴 부분을 열면 이런 내용이 나와요.</p>
-    <ul>
-      <li>✅ <span>위험 신호별 근거 문장과 대응 방법</span></li>
-      <li>✅ <span>내장 시세표 기준 적정가 계산</span></li>
-      <li>✅ <span>카테고리별 정품·상태 확인 체크리스트</span></li>
-      <li>✅ <span>판매자에게 그대로 보낼 확인 질문 3개 (복사)</span></li>
-    </ul>
-    <div class="m-note">지금은 <b>테스트 기간</b>이라 결제 없이 무료로 열립니다. 카드·계좌 정보를 받지 않습니다.</div>
-    <div class="m-btns">
-      <button class="btn primary" id="modalFreeBtn" type="button">테스트 기간 무료 체험 열기</button>
-      <button class="btn ghost" id="modalCloseBtn" type="button" style="width:100%">닫기</button>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -402,7 +382,7 @@ window.addEventListener('error', function(e){ window.__appErrors.push(String(e.m
 window.addEventListener('unhandledrejection', function(e){ window.__appErrors.push('unhandledrejection: ' + String(e.reason && e.reason.message || e.reason)); });
 
 var $ = function(id){ return document.getElementById(id); };
-var PAY_URL = '';  // 결제 링크를 붙일 자리 (비어 있으면 테스트 무료 열람)
+var PAY_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScHkMgae0bLwQms7L6JrKGx7cnRl9qP_CHWhlTdNp7Ej_kGZw/viewform?usp=pp_url&entry.878974770=%EC%82%AC%EA%B8%B0%EC%BB%B7%20%EC%A4%91%EA%B3%A0%EA%B1%B0%EB%9E%98%20%EC%A0%95%EB%B0%80%20%ED%8C%90%EB%B3%84%20%EB%A6%AC%ED%8F%AC%ED%8A%B8%20%281%2C900%EC%9B%90%29';  // Google Forms 신청서(사기컷 정밀 판별 리포트 프리필)
 
 var CATS = {
   device:  { label:'전자기기', emoji:'📱', hint:'아이폰·갤럭시·스위치·PS5 같은 전자기기의 사기 신호와 시세를 판독해요.' },
@@ -734,7 +714,6 @@ var elOcrStatus = $('ocrStatus');
 var elOcrTitle = $('ocrTitle');
 var elOcrBar = $('ocrBar');
 var elOcrBarWrap = $('ocrBarWrap');
-var elPayModal = $('payModal');
 var elToast = $('toast');
 var elCatHint = $('catHint');
 var elCatBtns = Array.prototype.slice.call(document.querySelectorAll('.cat-btn'));
@@ -1105,17 +1084,9 @@ function runAnalysis(scroll){
   }
 }
 
-function unlockDetail(){
-  state.unlocked = true;
-  elDetailLocked.classList.remove('locked');
-  elLockBadge.textContent = '🔓 테스트 기간 무료 열람 중';
-  elLockBadge.classList.add('open');
+function openApplyForm(){
+  if(PAY_URL) window.open(PAY_URL, '_blank', 'noopener');
 }
-function openModal(){
-  if(PAY_URL){ window.open(PAY_URL, '_blank', 'noopener'); return; }
-  elPayModal.hidden = false;
-}
-function closeModal(){ elPayModal.hidden = true; }
 
 function toast(msg){
   elToast.textContent = msg;
@@ -1173,15 +1144,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.sample-btn'), function(
   });
 });
 
-$('unlockBtn').addEventListener('click', openModal);
-$('modalFreeBtn').addEventListener('click', function(){
-  unlockDetail();
-  closeModal();
-  toast('테스트 기간 무료로 전체 리포트를 열었어요.');
-});
-$('modalCloseBtn').addEventListener('click', closeModal);
-elPayModal.addEventListener('click', function(e){ if(e.target === elPayModal) closeModal(); });
-document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !elPayModal.hidden) closeModal(); });
+$('unlockBtn').addEventListener('click', openApplyForm);
 
 elDetailInner.addEventListener('click', function(e){
   var btn = e.target.closest ? e.target.closest('.copy-btn') : null;
