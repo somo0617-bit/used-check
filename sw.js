@@ -1,5 +1,5 @@
 /* 사기컷 서비스워커 — 앱 껍데기만 캐시, OCR·CDN은 네트워크 그대로 */
-const CACHE = 'sagicut-v1';
+const CACHE = 'sagicut-v2';
 const SHELL = [
   './',
   './index.html',
@@ -28,7 +28,7 @@ self.addEventListener('fetch', (e) => {
 
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then((res) => {
+      fetch(req, { cache: 'reload' }).then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
         return res;
