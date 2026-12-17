@@ -199,6 +199,27 @@ textarea#docText:focus{border-color:#93B4F8;background:#fff;box-shadow:0 0 0 4px
 .disclaimer{font-size:11.5px;color:#94A3B8;line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
 .result-foot{display:flex;justify-content:center;margin-top:4px}
 
+/* ===== 사기차단 가이드 CTA (래피드) ===== */
+.kit-card{position:relative;overflow:hidden;border-color:#C7D7FE;background:linear-gradient(180deg,#F1F6FF 0%,#FFFFFF 64%)}
+.kit-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.kit-tag{font-size:11.5px;font-weight:800;color:#1D4ED8;background:#E4EDFF;border:1px solid #C7D7FE;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.kit-price{font-size:11.5px;font-weight:700;color:var(--muted);text-align:right}
+.kit-title{font-size:17px;letter-spacing:-.03em;line-height:1.35}
+.kit-desc{font-size:13px;color:#475569;line-height:1.6;margin-top:6px}
+.kit-desc strong{color:#1E3A8A}
+.kit-btns{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.kit-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;border-radius:14px;font-size:15px;font-weight:800;letter-spacing:-.02em;text-decoration:none;transition:.16s;text-align:center;padding:0 14px}
+.kit-btn:active{transform:scale(.985)}
+.kit-btn.free{background:#fff;border:1.5px solid #C7D7FE;color:#1D4ED8}
+.kit-btn.paid{background:linear-gradient(180deg,#3B82F6,#1D4ED8);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.28)}
+.kit-note{display:block;font-size:11.5px;color:#94A3B8;margin-top:9px;text-align:center;line-height:1.5}
+.kit-strip{margin:0 0 16px;border:1px solid #C7D7FE;background:linear-gradient(180deg,#F1F6FF,#fff);border-radius:16px;padding:13px 14px}
+.kit-strip .ks-title{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:#1E3A8A;line-height:1.4}
+.kit-strip .ks-links{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.kit-strip a{flex:1 1 120px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;border-radius:11px;text-decoration:none;padding:0 11px;letter-spacing:-.01em}
+.kit-strip a.free{background:#fff;border:1.5px solid #C7D7FE;color:#1D4ED8}
+.kit-strip a.paid{background:#1D4ED8;color:#fff;box-shadow:0 6px 14px rgba(29,78,216,.22)}
+
 .links-card{padding:16px 18px}
 .links-card h3{font-size:14.5px;letter-spacing:-.02em;margin-bottom:4px}
 .links-card > p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:10px}
@@ -350,7 +371,29 @@ footer.page-foot b{color:#64748B}
         <button class="btn outline small" id="againBtn" type="button">↑ 다른 판매글 판독하기</button>
       </div>
     </div>
+
+    <div class="card kit-card" aria-label="중고거래 사기 차단 가이드">
+      <div class="kit-top">
+        <span class="kit-tag">📘 사기 차단 가이드</span>
+        <span class="kit-price">PDF 14쪽 + 시세차익 공식</span>
+      </div>
+      <h3 class="kit-title">중고거래 사기 차단 가이드</h3>
+      <p class="kit-desc">사기 신호 31가지의 <strong>실제 대화 문구와 그 자리에서 보낼 차단 문장</strong>, 가품·시세 괴리를 가려내는 계산 공식을 담았어요. 결제 전 10초 점검 체크리스트는 무료입니다.</p>
+      <div class="kit-btns">
+        <a class="kit-btn free" href="https://www.latpeed.com/products/2vEcB" target="_blank" rel="noopener noreferrer">🎁 무료 사기예방 체크리스트 받기 (0원)</a>
+        <a class="kit-btn paid" href="https://www.latpeed.com/products/cWjiS" target="_blank" rel="noopener noreferrer">사기차단 가이드 PDF 받기 · 14,900원</a>
+      </div>
+      <small class="kit-note">래피드에서 카드결제 후 즉시 다운로드 · 사진과 글은 지금처럼 기기 안에서만 처리됩니다</small>
+    </div>
   </section>
+
+  <div class="kit-strip" aria-label="중고거래 사기 차단 가이드 안내">
+    <div class="ks-title">📘 사기꾼이 쓰는 문구 31가지 — 결제 전에 읽어두세요</div>
+    <div class="ks-links">
+      <a class="free" href="https://www.latpeed.com/products/2vEcB" target="_blank" rel="noopener noreferrer">무료 체크리스트</a>
+      <a class="paid" href="https://www.latpeed.com/products/cWjiS" target="_blank" rel="noopener noreferrer">PDF 가이드 14,900원</a>
+    </div>
+  </div>
 
   <section class="card links-card" aria-label="공식 조회 링크">
     <h3>결제 전에 직접 조회하세요</h3>

@@ -1,5 +1,5 @@
 /* 사기컷 서비스워커 — 앱 껍데기만 캐시, OCR·CDN은 네트워크 그대로 */
-const CACHE = 'sagicut-v2';
+const CACHE = 'sagicut-v3';
 const SHELL = [
   './',
   './index.html',
