@@ -248,6 +248,23 @@ textarea#docText:focus{border-color:#93B4F8;background:#fff;box-shadow:0 0 0 4px
 footer.page-foot{text-align:center;font-size:11.5px;color:#94A3B8;line-height:1.7;padding:6px 8px 20px}
 footer.page-foot b{color:#64748B}
 </style>
+<!-- Google Analytics 4 (GA4) — 익명 사용 통계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-275HFJ6Q5D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  window.APP_KEY = 'used-check';
+  gtag('js', new Date());
+  gtag('config', 'G-275HFJ6Q5D', { send_page_view: false });
+  gtag('event', 'page_view', { app_name: window.APP_KEY, page_title: document.title, page_location: location.href });
+  window.gaEvent = function (name, params) {
+    try {
+      var p = { app_name: window.APP_KEY };
+      if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) p[k] = params[k]; } }
+      gtag('event', name, p);
+    } catch (e) {}
+  };
+</script>
 </head>
 <body>
 
