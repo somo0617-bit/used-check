@@ -255,8 +255,8 @@ footer.page-foot b{color:#64748B}
   function gtag(){dataLayer.push(arguments);}
   window.APP_KEY = 'used-check';
   gtag('js', new Date());
+  /* page_view 는 GA4 자동 수집(페이지 조회)에 맡기고 중복 전송하지 않는다. */
   gtag('config', 'G-275HFJ6Q5D', { send_page_view: false });
-  gtag('event', 'page_view', { app_name: window.APP_KEY, page_title: document.title, page_location: location.href });
   window.gaEvent = function (name, params) {
     try {
       var p = { app_name: window.APP_KEY };
